@@ -1,5 +1,16 @@
 # Was ist neu?
 
+## 29. Dezember 2026, Nacht: Nach Hause
+
+- Nach Hause gehen: Film durch Weinkeller, Waffenraum und Zimmer, mit Korken und Trickschuss zum Selberdrücken
+- Schafe trocknen mit Traktor, Hund und echter Schur
+- GF Smile: Blume aussuchen, Strauß binden, überreichen
+- Garten ohne Schlangen: neue Farben, die Kunst bewegt sich, dazu eine Pflanze zum Kaufen
+- Eigenes Boot vom Hänger holen und fahren
+- Jets fahren das Fahrwerk ein und halten Abstand
+- U-Boote prallen an großen Felsen ab
+- Lädt schneller, braucht weniger Speicher
+
 ## 29. Dezember 2026, Abend: Freunde und volles Haus
 
 - Freunde einladen, auf der Karte sehen und zu Hause besuchen

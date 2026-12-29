@@ -22,6 +22,8 @@ const MATP = new T.MeshLambertMaterial({ vertexColors: true }); // Figuren, Auto
 const MATT = schnee(new T.MeshLambertMaterial({ vertexColors: true }), .012);
 const GLOW = new T.MeshBasicMaterial({ color: 0x7d99ad });
 const COL = {}; const col = c => COL[c] || (COL[c] = new T.Color(c));
+/* Gemaltes Bild erst dann malen, wenn die Grafikkarte es wirklich braucht, und danach wieder loslassen. Wird es noch einmal gebraucht, malt es sich neu */
+function spaetTex(w, h, mal) { const t = new T.Texture(), q = t.source; let c = null; Object.defineProperty(q, 'data', { configurable: true, enumerable: true, get() { if (!c) { c = document.createElement('canvas'); c.width = w; c.height = h; mal(c.getContext('2d')); } return c; }, set(v) { c = v; } }); t.onUpdate = () => { c = null; }; t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return t; }
 const GEO = {}; const geo = (k, f) => GEO[k] || (GEO[k] = (g => g.index ? g.toNonIndexed() : g)(f()));
 const prism = () => { const g = new T.BufferGeometry(), v = [], t = (...q) => q.forEach(i => v.push(...[[-.5, 0, -.5], [.5, 0, -.5], [0, 1, -.5], [-.5, 0, .5], [.5, 0, .5], [0, 1, .5]][i])); t(3, 4, 5); t(1, 0, 2); t(0, 3, 5); t(0, 5, 2); t(4, 1, 2); t(4, 2, 5); t(0, 1, 4); t(0, 4, 3); g.setAttribute('position', new T.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); return g; };
 // Doppelte Eckpunkte einer Grundform nur einmal: u = benutzte Punkte, x = Dreiecke
