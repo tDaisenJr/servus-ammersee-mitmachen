@@ -1,0 +1,11 @@
+/* Baden in den Wellnessräumen: wirklich ins Becken steigen, mit Platscher, Wellenringen und Dampf */
+const BA94 = { t: 0, n: 0, R: [] };
+function badRein94(u, v, h, sitz, wasser) { if (me.mode !== 'walk' || LS.bad) return; const o = O7; lsSetz(o, [u, v, h, sitz]); LS.bad = { X: me.x, Z: me.z, y: o.y + wasser, h: me.y, t: 0 }; kam.d = 5; kam.pit = .5; BA94.n = 0;
+  if (!BA94.G) { BA94.G = new T.Group(); for (let i = 0; i < 5; i++) { const m = new T.Mesh(new T.RingGeometry(.9, 1, 36).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ color: '#f4fcff', transparent: true, opacity: 0, depthWrite: false })); m.userData.t = -i * .75; BA94.G.add(m); BA94.R.push(m); } } scene.add(BA94.G);
+  Ton.platsch(); for (let i = 0; i < 7; i++) puff(me.x + Math.sin(i * .9) * .5, LS.bad.y + .1, me.z + Math.cos(i * .9) * .5, .13, .7, '#e6f8ff', Math.sin(i * .9) * .8, Math.cos(i * .9) * .8); meld(touch ? 'Schön warm. Zum Aussteigen den Stick bewegen.' : 'Schön warm. Zum Aussteigen E drücken oder loslaufen.', 1); }
+{ const ll = lsLauf; lsLauf = function (dt) { ll(dt); const B = LS.bad; if (!B) return; if (me.mode !== 'lounge') return; B.t += dt; const t = B.t, p = ich.p, ein = 1 - Math.exp(-t * 3.2);
+    ich.position.y = me.y + (1 - ein) * .75 + Math.sin(t * 1.5) * .018; p.al.rotation.set(-.42 + Math.sin(t * 1.1) * .09, 0, -1.02 + Math.sin(t * .9) * .07); p.ar.rotation.set(-.42 + Math.cos(t * 1.2) * .09, 0, 1.02 - Math.cos(t * .8) * .07); p.kopf.rotation.set(-.1, Math.sin(t * .45) * .28, 0);
+    for (const m of BA94.R) { const q = ((t + 9 + m.userData.t) % 3.6) / 3.6, r = .34 + q * 1.05; m.position.set(B.X, B.y + .035, B.Z); m.scale.set(r, 1, r); m.material.opacity = Math.sin(q * Math.PI) * .5; }
+    if ((BA94.n -= dt) < 0) { BA94.n = .55; const a = Math.random() * 6.3, r = .5 + Math.random() * .9; puff(B.X + Math.sin(a) * r, B.y + .12, B.Z + Math.cos(a) * r, .16, 2.2, '#f4f8fa', 0, 0); } };
+  const la = lsAuf; lsAuf = function () { const B = LS.bad; la(); if (!B) return; LS.bad = null; BA94.G?.parent?.remove(BA94.G); ich.p.al.rotation.set(0, 0, 0); ich.p.ar.rotation.set(0, 0, 0); Ton.platsch(); for (let i = 0; i < 4; i++) puff(me.x + (i - 1.5) * .15, me.y + .15, me.z, .08, .5, '#cfeefa', 0, 0); };
+  const sz = sucheZiel; sucheZiel = function () { return LS.bad && me.mode === 'lounge' ? { t: 'Aus dem Becken steigen', f: () => lsAuf() } : sz(); }; }

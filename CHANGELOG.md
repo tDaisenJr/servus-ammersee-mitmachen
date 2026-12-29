@@ -2,6 +2,7 @@
 
 ## 29. Dezember 2026, Nacht: Nach Hause
 
+- In den Wellnessbecken kann man jetzt wirklich baden.
 - Neuer Schriftzug und neue Vorschaubilder.
 - Neue Figur mit Fellmantel, wählbar am Start.
 - Dreizehn Schlangen leben am See, jede mit eigenem Tag. Wer langsam geht, lernt sie kennen und sammelt sie.
