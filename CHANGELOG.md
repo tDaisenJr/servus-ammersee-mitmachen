@@ -10,6 +10,8 @@
 - Jets fahren das Fahrwerk ein und halten Abstand
 - U-Boote prallen an großen Felsen ab
 - Lädt schneller, braucht weniger Speicher
+- Elf neue Yachten: acht an Gaststegen in den Orten, drei große an Bojen, die nächste steht oben in der Liste
+- Happy Sunday: eine ruhige Fahrt ohne Schnitte
 
 ## 29. Dezember 2026, Abend: Freunde und volles Haus
 
