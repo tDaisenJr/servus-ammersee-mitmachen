@@ -2,6 +2,7 @@
 
 ## 29. Dezember 2026, Nacht: Nach Hause
 
+- Austern sammeln mit dem U-Boot, tauschen oder auf den Clubgrill werfen. Mit Film.
 - Action in den Segelclubs: Grillspiel mit Flammen, Stegspringen mit Jury und zwanzig Clubpokale.
 - In den Wellnessbecken kann man jetzt wirklich baden.
 - Neuer Schriftzug und neue Vorschaubilder.
