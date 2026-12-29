@@ -2,6 +2,7 @@
 
 ## 29. Dezember 2026, Nacht: Nach Hause
 
+- Neue Ladeseite „Young Lording“ mit Sprüchen und Kronenfangen. Auch im Spiel, wenn es einmal länger dauert. Die Welt baut sich fast doppelt so schnell auf.
 - Nach Hause gehen: Film durch Weinkeller, Waffenraum und Zimmer, mit Korken und Trickschuss zum Selberdrücken
 - Schafe trocknen mit Traktor, Hund und echter Schur
 - GF Smile: Blume aussuchen, Strauß binden, überreichen

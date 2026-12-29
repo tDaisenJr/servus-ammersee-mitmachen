@@ -47,8 +47,8 @@ const SPRUECH = { _: ['Servus!', 'Griaß di!', 'Schee is’ heut am See.', 'Hast
 async function bauen() {
   const los = $('los'), bar = $('lade').firstElementChild, S2 = [['Der See läuft voll …', () => { baueGelaende(); }], ['Wiesen werden gemäht …', () => { gelaendeNetz(); wasser(); himmel(); }], ['Straßen werden geteert …', strassen], ['Häuser werden gestrichen …', () => { orte(); stege(); }], ['Schilder werden aufgestellt …', ausstattung], ['Figuren wachen auf …', figuren], ['Bäume wachsen …', natur], ['Licht an …', () => { zeichneKarte(); hud(); platz(); tageszeit(0); grasUpdate(me.x, me.z); baumSicht(me); weltTeilen(); weltFern(); ren.compile(scene, cam); }]];
   try { await Promise.race([document.fonts?.load('700 40px "Gabarito"'), new Promise(r => setTimeout(r, 1500))]); } catch { }
-  for (let i = 0; i < S2.length; i++) { los.textContent = S2[i][0]; bar.style.width = i / S2.length * 100 + '%'; await new Promise(r => setTimeout(r, 30)); S2[i][1](); }
-  bar.style.width = '100%'; $('lade').hidden = true; los.disabled = false; los.textContent = sp.xp ? 'Weiterspielen' : 'Losspazieren'; t0 = performance.now(); requestAnimationFrame(bild);
+  for (let i = 0; i < S2.length; i++) { LORD94.f(.6 + .4 * (i + .6) / S2.length); void bar; await new Promise(r => setTimeout(r, 30)); S2[i][1](); }
+  LORD94.f(1); $('lade').hidden = true; LORD94.ende(); los.disabled = false; los.textContent = sp.xp ? 'Weiterspielen' : 'Losspazieren'; t0 = performance.now(); requestAnimationFrame(bild);
 }
 const land = (x, y) => { const X = wx(x), Z = wz(y); return { x: X, z: Z, y: boden(X, Z) }; };
 function neueFigur() { const alt = ich; FZ.an = 0; ich = figur(sp.fris ? { ...LOOKS[sp.look], hut: null, schal: null, frisur: '', haar: FFARB[sp.fris.f] || LOOKS[sp.look].haar } : LOOKS[sp.look]); if (sp.fris) { const m = teil(b => frisHaar(b, sp.fris.st, FFARB[sp.fris.f] || LOOKS[sp.look].haar || '#6b4226')); ich.p.kopf.add(m); } FZ.an = 1; if (alt) { ich.position.copy(alt.position); ich.rotation.copy(alt.rotation); scene.remove(alt); } scene.add(ich); }
@@ -317,4 +317,4 @@ $('los').onclick = () => { $('start').hidden = true; $('hud').hidden = false; la
 /* Zweiter Startknopf: gleich vor dem Portal des Münsters */
 new MutationObserver(() => { for (const i of ['losk', 'loso', 'losf', 'losb']) $(i).hidden = $('los').disabled; }).observe($('los'), { attributes: true });
 $('losk').onclick = () => { $('los').onclick(); if (me.mode !== 'walk') raus(); const o = mmOrt(), [x, z] = lok(o, 0, 23.6); reise(x, z); me.h = kam.yaw = wink(o.ry + Math.PI); kam.pit = .02; kam.frei = 3; };
-if (window.THREE) bauen().catch(e => { console.error(e); $('los').textContent = 'Das hat nicht geklappt'; }); else $('los').textContent = '3D-Bibliothek nicht erreichbar';
+if (window.THREE) bauen().catch(e => { console.error(e); LORD94.ende(); $('los').textContent = 'Das hat nicht geklappt'; }); else { LORD94.ende(); $('los').textContent = '3D-Bibliothek nicht erreichbar'; };

@@ -86,7 +86,7 @@ const hash = (x, y) => { let h = Math.imul(x | 0, 374761393) + Math.imul(y | 0, 
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y); let u = x - i, v = y - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); return mix(mix(hash(i, j), hash(i + 1, j), u), mix(hash(i, j + 1), hash(i + 1, j + 1), u), v); };
 const rng = s => () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const segD = (x, y, A, B) => { const dx = B[0] - A[0], dy = B[1] - A[1], t = clamp(((x - A[0]) * dx + (y - A[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(x - A[0] - dx * t, y - A[1] - dy * t); };
-const polyD = (x, y, P) => { let m = 1e9, ins = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { m = Math.min(m, segD(x, y, P[j], P[i])); if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) ins = !ins; } return ins ? -m : m; };
+const polyD = (x, y, P) => { let m = 1e9, ins = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { { const A = P[j], B = P[i]; if (!(x - m > A[0] && x - m > B[0] || x + m < A[0] && x + m < B[0] || y - m > A[1] && y - m > B[1] || y + m < A[1] && y + m < B[1])) m = Math.min(m, segD(x, y, A, B)); } if ((P[i][1] > y) !== (P[j][1] > y) && x < (P[j][0] - P[i][0]) * (y - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) ins = !ins; } return ins ? -m : m; };
 // Abstand zum Ufer in Spieleinheiten, negativ = Wasser
 function uferD(x, y) {
   let d = Math.min(polyD(x, y, LAKE), Math.max(polyD(x, y, WOERTH), ISLE[2] - Math.hypot((x - ISLE[0]) * 1.5, y - ISLE[1]) * 1));
@@ -121,7 +121,9 @@ const gridAt = (A, X, Z) => { const u = clamp((X - X0) / CELL, 0, GW - 1.001), v
 const uferW = (X, Z) => gridAt(D, X, Z);
 const roadHash = new Map(), rk = (X, Z) => Math.floor(X / 32) * 4096 + Math.floor(Z / 32);
 const roadNear = (X, Z) => { let best = null, m = 1e9; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const L = roadHash.get(rk(X + i * 32, Z + j * 32)); if (L) for (const s of L) { const d = Math.hypot(s.x - X, s.z - Z) - s.w / 2; if (d < m) { m = d; best = s; } } } return { d: m, s: best }; };
-const railNear = (X, Z) => { let m = 1e9; for (const P of railPts) for (let i = 0; i < P.length; i += 2) { const d = Math.hypot(P[i][0] - X, P[i][1] - Z); if (d < m) m = d; } return m; };
+/* Abstand zum nächsten Gleispunkt: gleiche Zahl wie beim Durchzählen aller Punkte. Je Feld (32 m) merkt es sich einmal, welche Punkte dort überhaupt die nächsten sein können */
+let rail94 = null;
+const railNear = (X, Z) => { let R = rail94; if (!R || R.von !== railPts || R.n !== railPts.length) R = rail94 = { von: railPts, n: railPts.length, K: new Map(), P: railPts.flatMap(P => P.filter((_, i) => !(i % 2))) }; const a = Math.floor(X / 32), b = Math.floor(Z / 32), k = a * 65536 + b; let L = R.K.get(k); if (!L) { const x = a * 32 + 16, z = b * 32 + 16; let m = 1e9; for (const p of R.P) m = Math.min(m, Math.hypot(p[0] - x, p[1] - z)); R.K.set(k, L = R.P.filter(p => Math.hypot(p[0] - x, p[1] - z) <= m + 45.3)); } let m = 1e9; for (const p of L) { const x = p[0] - X, z = p[1] - Z; if (Math.abs(x) < m && Math.abs(z) < m) { const e = Math.hypot(x, z); if (e < m) m = e; } } return m; };
 let railPts = [];
 function baueGelaende() {
   for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) { const x = mx(X0 + i * CELL), y = my(Z0 + j * CELL), k = j * GW + i, d = uferD(x, y); D[k] = d; H[k] = baseH(x, y, d); }
