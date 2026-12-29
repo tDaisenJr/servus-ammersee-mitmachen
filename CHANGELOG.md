@@ -7,7 +7,13 @@
 - Zwölf Grundstücke, Umziehen zum vollen Preis
 - Sofort ins Auto, ins U-Boot oder auf den Zehner in Utting
 - Rumdüsen: zehn Autos selbst gestalten und einmal um den See rasen
-- Sharell: verrückte Flugnummer, danach selbst den Privatjet fliegen
+- Sharell: roter Teppich, Rundgang durch die Kabine, Start von der Landebahn, Rolle in Formation, danach selbst fliegen
+- GF Smile: Blumen-Show in der Gärtnerei mit Katalog
+- Happy Sunday: sonntags in die Kirche in Dießen
+- Schafe trocknen: föhnen, scheren, Gaudipunkte verdienen
+- Neue Startseite: neun große Knöpfe, jeder startet sofort
+- Viel mehr Leute mit eigener Beschäftigung auf Yachten und an den Flugplätzen
+- „Garten ohne Schlangen“: sechs Statuen und vier Gemälde rund um den See
 - Alle Yachten überall begehbar, 24 Dinge zum Mitmachen
 - Garage, Weinbar, Schießstand und Spielzimmer im eigenen Haus
 - Viel mehr Leben in allen Gebäuden
