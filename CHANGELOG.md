@@ -12,6 +12,7 @@
 - Happy Sunday: sonntags in die Kirche in Dießen
 - Schafe trocknen: föhnen, scheren, Gaudipunkte verdienen
 - Neue Startseite: neun große Knöpfe, jeder startet sofort
+- Fahrzeuge in Garagen, Hallen und auf großen Yachten sind jetzt fahrbar
 - Viel mehr Leute mit eigener Beschäftigung auf Yachten und an den Flugplätzen
 - „Garten ohne Schlangen“: sechs Statuen und vier Gemälde rund um den See
 - Alle Yachten überall begehbar, 24 Dinge zum Mitmachen
