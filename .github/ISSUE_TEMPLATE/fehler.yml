@@ -4,7 +4,7 @@ title: "Fehler: "
 body:
   - type: textarea
     id: was
-    attributes: { label: "Was ist passiert?", description: "Wo warst du, was hast du gedrückt, was ist passiert? Ein Bild hilft sehr." }
+    attributes: { label: "Was ist passiert?", description: "Ort im Spiel, gedrückte Taste, Ergebnis. Ein Bild hilft sehr." }
     validations: { required: true }
   - type: input
     id: geraet

@@ -1,17 +1,15 @@
 # Sicherheit
 
-Du hast eine Lücke gefunden, zum Beispiel beim Anmelden? Danke.
+Lücken bitte **nicht** öffentlich beschreiben. Ein Issue mit dem Titel „Sicherheit: bitte melden“ genügt, ohne Einzelheiten.
 
-Bitte schreib sie **nicht** öffentlich in ein Issue. Öffne ein Issue mit dem Titel „Sicherheit: bitte melden“ ohne Einzelheiten, dann melde ich mich bei dir.
+## Eingebaut
 
-## Was schon eingebaut ist
+- Passwörter und Mailadressen liegen nur als Prüfwert vor.
+- Zu viele Versuche werden gebremst.
+- Der Ersatzcode gilt nur einmal.
+- Nach einem neuen Passwort sind alle Geräte abgemeldet.
 
-- Passwörter liegen nur als Prüfwert vor (scrypt, eigenes Salz je Konto). Die Mailadresse wird gar nicht gespeichert, nur ein Prüfwert.
-- Zu viele Versuche werden gebremst, je Konto und je Anschluss.
-- Der Ersatzcode gilt nur einmal. Nach einem neuen Passwort sind alle Geräte abgemeldet.
-- Die Anmeldung steckt in einem Cookie, den Skripte nicht lesen können.
+## Noch offen
 
-## Was es noch nicht gibt
-
-- Die Mailadresse wird nicht bestätigt, es werden keine Mails verschickt.
-- Der Spielstand kommt aus dem Browser. Wer schummeln will, kann das. Es ist ein Spiel.
+- Mailadressen werden nicht bestätigt.
+- Der Spielstand kommt aus dem Browser, Schummeln ist also möglich.

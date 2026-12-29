@@ -18,7 +18,7 @@ flowchart TB
     LE["Leute und Tiere<br>leben.js, uwtiere91.js"]
   end
   SP["Herzschlag des Spiels<br>spiel.js"]
-  subgraph F[Du]
+  subgraph F[Spielfigur]
     FA["Fahren, Fliegen, Tauchen<br>fahrgefuehl.js, boote89.js, uboot91.js"]
     AN["Anzeige und Listen<br>design90.js, angebot93.js"]
   end
@@ -27,7 +27,7 @@ flowchart TB
   SP --> AN
 ```
 
-Tipp zum Aufklappen auf das, was dich interessiert:
+Zum Aufklappen antippen:
 
 <details>
 <summary><b>Kein einziges fertiges 3D-Modell für Häuser, Leute und Boote aus dem Netz</b></summary>
@@ -40,7 +40,7 @@ b.cyl('#f0b429', 0, .06, 0, .037, .1, .035, 20)   // das Bier
  .cyl('#ffffff', 0, .118, 0, .041, .022, .039, 20) // der Schaum
 ```
 
-Farbe, Ort, Größe, fertig. Darum lädt das Spiel schnell, und du kannst alles ändern, ohne ein 3D-Programm zu öffnen. Einzelne Tiere und Fahrzeuge sind in Blender gebaut und liegen als Zahlen im Code.
+Farbe, Ort, Größe, fertig. Darum lädt das Spiel schnell, und alles lässt sich ohne 3D-Programm ändern. Einzelne Tiere und Fahrzeuge sind in Blender gebaut und liegen als Zahlen im Code.
 
 </details>
 
@@ -48,14 +48,14 @@ Farbe, Ort, Größe, fertig. Darum lädt das Spiel schnell, und du kannst alles 
 <summary><b>Woher das Spiel weiß, was man in einem Raum tun kann</b></summary>
 <br>
 
-Niemand hat diese Listen geschrieben. Betrittst du ein Haus, stellt das Spiel deine Figur unsichtbar an über hundert Stellen und fragt jedes Mal: Was ginge hier?
+Niemand hat diese Listen geschrieben. Beim Betreten eines Hauses stellt das Spiel die Figur unsichtbar an über hundert Stellen und fragt jedes Mal: Was ginge hier?
 
 ```js
 me.x = x; me.z = z; me.y = y;
 q = sucheZiel();
 ```
 
-Aus den Antworten entsteht die Liste. Baust du irgendwo ein Klavier ein, steht es von allein drin. Siehe `spiel/angebot93.js`.
+Aus den Antworten entsteht die Liste. Ein neues Klavier steht dann von allein drin. Siehe `spiel/angebot93.js`.
 
 </details>
 
@@ -74,10 +74,10 @@ Name, Gehäuse, Zifferblatt, Band, Zeiger, Muster, Preis, Fundort und ein Satz d
 </details>
 
 <details>
-<summary><b>Wie dein Spielstand gespeichert wird</b></summary>
+<summary><b>Wie der Spielstand gespeichert wird</b></summary>
 <br>
 
-Ohne Konto liegt alles in deinem Browser. Mit Konto liegt es zusätzlich auf dem Server, auf dem das Spiel läuft. Startest du es hier selbst, ist das dein eigener Rechner, im Ordner `daten/`.
+Ohne Konto liegt alles im Browser. Mit Konto liegt es zusätzlich auf dem Server, auf dem das Spiel läuft. Beim Start auf dem eigenen Rechner ist das der Ordner `daten/`.
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0f4a66','primaryTextColor':'#ffffff','primaryBorderColor':'#0a3448','lineColor':'#6f8794','clusterBkg':'#dfe9ee','clusterBorder':'#a9bdc7','titleColor':'#0a3448','edgeLabelBackground':'#0f4a66'}}}%%
@@ -94,7 +94,7 @@ sequenceDiagram
   end
 ```
 
-Die Mailadresse wird nie gespeichert, nur ein Prüfwert davon. Spielst du auf zwei Geräten, fragt das Spiel, welcher Stand gelten soll. Siehe `konto.js`, 90 Zeilen ohne ein einziges Paket.
+Die Mailadresse wird nie gespeichert, nur ein Prüfwert davon. Bei zwei Geräten fragt das Spiel, welcher Stand gelten soll. Siehe `konto.js`, 90 Zeilen ohne ein einziges Paket.
 
 </details>
 

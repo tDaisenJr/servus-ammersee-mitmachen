@@ -3,13 +3,13 @@
 ## 29. Dezember 2026, Nachmittag: Daheim am See
 
 - Eigenes Haus mit 24 Zimmern
-- Anmelden, und dein Spielstand bleibt
+- Anmeldung mit gespeichertem Spielstand
 - Gaudi Card mit Rang und Stempeln
 - Alle 13 Yachten sofort fahren
 - Seerennen in jedem Ort
 - Großes Oldtimertreffen
-- Leute bewegen sich viel lebendiger
-- Türen und Räume sieht man jetzt sofort
+- Viel mehr Bewegungen bei den Leuten
+- Türen und Räume sind sofort zu sehen
 
 ## 29. Dezember 2026, Mittag
 

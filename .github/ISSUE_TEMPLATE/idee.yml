@@ -4,8 +4,8 @@ title: "Idee: "
 body:
   - type: textarea
     id: idee
-    attributes: { label: Deine Idee, description: "Was soll am See passieren, und warum macht das Spaß?" }
+    attributes: { label: Idee, description: "Was soll am See passieren, und warum macht das Spaß?" }
     validations: { required: true }
   - type: checkboxes
     id: selbst
-    attributes: { label: Mitbauen, options: [{ label: Ich möchte das selbst bauen }] }
+    attributes: { label: Mitbauen, options: [{ label: Wird selbst gebaut }] }

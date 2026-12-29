@@ -1,8 +1,8 @@
-# So machst du mit
+# Mitmachen
 
 **Am einfachsten:** [im Browser starten](https://codespaces.new/tDaisenJr/servus-ammersee-mitmachen?quickstart=1). Spiel und Code liegen nebeneinander.
 
-**Oder auf deinem Rechner:** [Node.js](https://nodejs.org) installieren, oben rechts auf **Fork** tippen, dann:
+**Oder auf dem eigenen Rechner:** [Node.js](https://nodejs.org) installieren, oben rechts auf **Fork** tippen, dann:
 
     git clone https://github.com/DEIN-NAME/servus-ammersee-mitmachen.git
     cd servus-ammersee-mitmachen
@@ -18,11 +18,11 @@ Jetzt http://localhost:3000 öffnen.
 
 ## Wo ist was?
 
-| Du willst ändern | Datei in `spiel/` |
+| Bereich | Datei in `spiel/` |
 |---|---|
 | Steuerung und Autos | `spiel.js` |
 | Karte und Orte | `karte.js`, `welt.js` |
-| Dein Haus | `heim93.js`, `heimplus93.js` |
+| Eigenes Haus | `heim93.js`, `heimplus93.js` |
 | Läden und Hotels | `gross93.js`, `tuer87.js` |
 | Boote und Yachten | `boote89.js`, `yacht89.js` |
 | Rennen | `rennen89.js`, `rennort93.js` |
