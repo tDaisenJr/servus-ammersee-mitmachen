@@ -50,7 +50,7 @@ test('Freunde: einladen, sehen, grüßen, besuchen', async () => {
   try {
     const resi = wer(), kai = wer(), pass = 'breze-am-steg'; await resi('neu', { mail: 'resi@example.org', pass, stand: { name93: 'Resi', eig93: [2], hs93: 7 } }); await kai('neu', { mail: 'kai@example.org', pass, stand: { name93: 'Kai<b>' } });
     const [, r] = await resi('freunde'), [, k0] = await kai('freunde'); assert.equal((await kai('besuch', { f: r.ich }))[0], 403, 'Besuch nur unter Freunden');
-    assert.equal((await kai('freund', { tu: 'link', f: '000000000000' }))[0], 404); const [s1, k] = await kai('freund', { tu: 'link', f: r.mit }); assert.equal(s1, 200); assert.equal(k.fr[0].name, 'Resi'); assert.deepEqual(k.fr[0].haus, [2]);
+    assert.equal((await kai('freund', { tu: 'link', f: '000000000000' }))[0], 404); const [s1, k] = await kai('freund', { tu: 'link', f: r.mit }); assert.equal(s1, 200, JSON.stringify([k, r])); assert.equal(k.fr[0].name, 'Resi'); assert.deepEqual(k.fr[0].haus, [2]);
     await kai('da', { x: 5, z: 6, was: 'segelt', ort: 'Utting' }); const [, r2] = await resi('da', { x: 1, z: 2, was: 'ist zu Fuß unterwegs' }); assert.equal(r2.fr[0].was, 'segelt'); assert.equal(r2.fr[0].name, 'Kaib'); assert.equal(r2.post[0].a, 'neu');
     await kai('da', { x: 5, z: 6, sicht: 2 }); assert.equal((await resi('freunde'))[1].fr[0].da, 0, 'unsichtbar heißt unsichtbar');
     assert.equal((await kai('gruss', { f: r.ich, n: 1 }))[0], 200); assert.equal((await kai('besuch', { f: r.ich }))[1].hs, 7);

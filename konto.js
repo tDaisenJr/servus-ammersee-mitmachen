@@ -26,6 +26,7 @@ module.exports = function konten({ ordner, geheim, chef = {} }) {
     if (!an) { antwort(r, 503, { aus: 1 }); return true; }
     try {
       if (was === 'ich' && q.method === 'GET') { const w = wer(q); antwort(r, 200, w ? { an: 1, rev: w.k.rev, stand: w.k.stand, t: w.k.t, von: w.k.von } : { an: 0 }); return true; }
+      if (was === 'freunde' && q.method === 'GET') { const w = wer(q); if (!w) { antwort(r, 401, { fehler: 'Du bist nicht mehr angemeldet.' }); return true; } const [s, o] = await FR.ruf(was, w); antwort(r, s, o); return true; }
       if (q.method !== 'POST' || !/^application\/json/.test(q.headers['content-type'] || '')) { antwort(r, 405, { fehler: 'Das geht so nicht.' }); return true; }
       if (was === 'anmelden' || was === 'neu' || was === 'vergessen') {
         if (zuviel('v' + ip, 40, 600000)) { antwort(r, 429, { fehler: 'Zu viele Versuche. Bitte in zehn Minuten noch einmal.' }); return true; }
