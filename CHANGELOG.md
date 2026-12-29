@@ -1,5 +1,16 @@
 # Was ist neu?
 
+## 29. Dezember 2026, Abend: Freunde und volles Haus
+
+- Freunde einladen, auf der Karte sehen und zu Hause besuchen
+- Startgeld, das für Grundstück und Haus reicht
+- Zwölf Grundstücke, Umziehen zum vollen Preis
+- Sofort ins Auto, ins U-Boot oder auf den Zehner in Utting
+- Alle Yachten überall begehbar, 24 Dinge zum Mitmachen
+- Garage, Weinbar, Schießstand und Spielzimmer im eigenen Haus
+- Viel mehr Leben in allen Gebäuden
+- Kleine Skulpturen in den Gärten
+
 ## 29. Dezember 2026, Nachmittag: Daheim am See
 
 - Eigenes Haus mit 24 Zimmern

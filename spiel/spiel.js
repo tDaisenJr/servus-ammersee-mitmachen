@@ -6,7 +6,7 @@ const KEY = 'servus-ammersee-1';
 let sp = { look: 0, st: [], br: [], q: [], ti: [], hf: [], xp: 0, wirt: 0, ton: 1, rauch: 1, dreh: 1, wetter: 'auto', schnee: 0, zeit: 'auto', q2: 'auto', geld: 12, wolle: 0, kind: 0, sti: [] };
 const hot = window.claude?.hot; try { Object.assign(sp, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { }
 if (hot?.data?.sp) Object.assign(sp, hot.data.sp);
-const sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(sp)); } catch { } }; hot?.snapshot?.(() => ({ sp }));
+let sichern = () => { try { localStorage.setItem(KEY, JSON.stringify(sp)); } catch { } }; hot?.snapshot?.(() => ({ sp }));
 
 const ren = new T.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' });
 ren.shadowMap.enabled = true; ren.shadowMap.type = T.PCFSoftShadowMap; let prMax = Math.min(devicePixelRatio || 1, touch ? 1.5 : 2);
