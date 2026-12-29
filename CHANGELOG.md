@@ -2,7 +2,7 @@
 
 ## 29. Dezember 2026, Nacht: Nach Hause
 
-- Neue Gestaltung im ganzen Spiel: gebrochene Schrift, Ebenholz, Gold und blaues Kirchenglas. Neue Vorschaubilder.
+- Neuer Schriftzug und neue Vorschaubilder.
 - Neue Figur mit Fellmantel, wählbar am Start.
 - Dreizehn Schlangen leben am See, jede mit eigenem Tag. Wer langsam geht, lernt sie kennen und sammelt sie.
 - Neue Ladeseite „Young Lording“ mit Sprüchen und Kronenfangen. Auch im Spiel, wenn es einmal länger dauert. Die Welt baut sich fast doppelt so schnell auf.
