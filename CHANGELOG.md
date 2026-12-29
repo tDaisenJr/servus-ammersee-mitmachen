@@ -2,6 +2,7 @@
 
 ## 29. Dezember 2026, Nacht: Nach Hause
 
+- Action in den Segelclubs: Grillspiel mit Flammen, Stegspringen mit Jury und zwanzig Clubpokale.
 - In den Wellnessbecken kann man jetzt wirklich baden.
 - Neuer Schriftzug und neue Vorschaubilder.
 - Neue Figur mit Fellmantel, wählbar am Start.
