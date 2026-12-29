@@ -6,6 +6,7 @@
 - Startgeld, das für Grundstück und Haus reicht
 - Zwölf Grundstücke, Umziehen zum vollen Preis
 - Sofort ins Auto, ins U-Boot oder auf den Zehner in Utting
+- Rumdüsen: zehn Autos selbst gestalten und einmal um den See rasen
 - Alle Yachten überall begehbar, 24 Dinge zum Mitmachen
 - Garage, Weinbar, Schießstand und Spielzimmer im eigenen Haus
 - Viel mehr Leben in allen Gebäuden
