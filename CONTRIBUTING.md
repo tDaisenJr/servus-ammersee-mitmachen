@@ -34,6 +34,8 @@ to6i entscheidet, was übernommen wird. Fehler und Ideen ohne Code gehören unte
 | `uwwelt91.js`, `uwtiere91.js`, `uboot91.js` | Unterwasserwelt |
 | `uhren93.js`, `rolle93.js`, `klau93.js` | Uhren, Uhrenrolle, Vitrinen |
 | `grund93.js` | Startseite, Grundstücke, Hausbau |
+| `gross93.js` | große Innenräume: Backstube, Festsaal, Fahrzeughalle und mehr |
+| `plaetze93.js`, `match.js`, `golf.js` | Fußball und Golf |
 | `tour93.js`, `angebot93.js` | Karte mit Zielen, Liste „Umsehen“ |
 
 Die Zahl am Ende mancher Namen (`yacht89`) sagt nur, in welcher Ausbaustufe die Datei dazukam.

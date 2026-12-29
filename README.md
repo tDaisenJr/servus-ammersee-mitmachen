@@ -80,6 +80,16 @@ Die besten Uhren liegen in Segelclubs und auf Yachten. Wer zittert, fliegt auf.
 
 Hotels, Fabriken, Autohäuser, Segelclubs: Mit **U** siehst du, was dort alles geht, auch die Stockwerke im Aufzug. Ein Tipp, und du bist da.
 
+![Feuerwache, Hotel, Bäckerei und Clubhaus von oben, jedes mit vielen Bereichen](bilder/innen.jpg)
+
+Hinter jedem Raum geht es weiter: Die Bäckerei hat eine Backstube, die Feuerwache eine Fahrzeughalle und einen Schlauchturm, das Hotel Festsaal und Küche. Im Festsaal ist jeden Tag etwas anderes los, von der Hochzeit bis zum Flohmarkt.
+
+### Elf Fußballplätze, und du spielst mit
+
+![Stadion Herrsching mit Tribüne, Laufbahn und laufendem Spiel](bilder/fussball.jpg)
+
+Von Utting bis Andechs liegen die Plätze ungefähr da, wo sie wirklich sind. Such dir Blau oder Rot aus, ruf nach dem Ball und schieß dein Tor. Dazu gibt es sieben Golfplätze mit Driving Range.
+
 ### Und Leute, die was zu sagen haben
 
 ![Marco aus Salzburg, die Gaudi Card und eine Kirchenglocke](bilder/leute.jpg)
@@ -94,7 +104,7 @@ Personen, Clubs, Firmen und Uhren im Spiel sind erfunden. Es wird getrunken, ger
 |---|---|
 | **0** Pakete | nur Three.js, und das liegt schon dabei |
 | **0** Bauschritte | Datei speichern, Seite neu laden, fertig |
-| **155** Skripte | jedes für ein Thema: Boote, Wetter, Hotel, Haie |
+| **157** Skripte | jedes für ein Thema: Boote, Wetter, Hotel, Haie |
 | **13** Yachten | begehbar und fahrbar |
 | **177** Tierarten | unter Wasser, mit eigenem Verhalten |
 
@@ -180,6 +190,7 @@ Hier kann ich Hilfe brauchen. Mit **Übernehmen** sagst du Bescheid, damit niema
 | **Neue Sprüche für die Leute am See**<br>Je Ort gibt es Sätze, die man im Vorbeigehen hört. Mehr davon, gern auf Bairisch. | leicht | `spiel/spiel.js`, `spiel/gespraeche.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Neue%20Spr%C3%BCche%20f%C3%BCr%20die%20Leute%20am%20See&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Ein neues Ziel auf der Karte**<br>Die Karte hat elf Ziele. Was fehlt? | leicht | `spiel/tour93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Ein%20neues%20Ziel%20auf%20der%20Karte&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Ein sechstes Grundstück**<br>Eine Zeile: Name, Ort, Preis, Lage und Haus. | leicht | `spiel/grund93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Ein%20sechstes%20Grundst%C3%BCck&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
+| **Ein neuer Bereich für Innenräume**<br>Zum Beispiel eine Sternwarte oder ein Tonstudio. 32 Bereiche gibt es schon als Vorlage. | mittel | `spiel/gross93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Ein%20neuer%20Bereich%20f%C3%BCr%20Innenr%C3%A4ume&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Handy im Querformat**<br>Listen und Knöpfe brauchen dort mehr Platz. | mittel | `spiel/index.html`, `spiel/angebot93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Handy%20im%20Querformat&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Spielen mit Controller**<br>Fahren und Fliegen mit dem Gamepad. | mittel | `spiel/spiel.js`, `spiel/fahrgefuehl.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Spielen%20mit%20Controller&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Schneller laden**<br>Die Welt wird beim Start im Browser gebaut. Was davon kann später kommen? | schwer | `spiel/welt.js`, `spiel/start.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Schneller%20laden&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
