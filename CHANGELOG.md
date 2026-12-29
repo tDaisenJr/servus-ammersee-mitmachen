@@ -1,5 +1,9 @@
 # Was ist neu?
 
+## 30. Dezember 2026: Zusammen am See
+
+- Echter Mehrspieler: Alle sehen sich live, auch ohne Konto. Zusammen fahren, grüßen, springen und jubeln.
+
 ## 29. Dezember 2026, Nacht: Nach Hause
 
 - Austern sammeln mit dem U-Boot, tauschen oder auf den Clubgrill werfen. Mit Film.

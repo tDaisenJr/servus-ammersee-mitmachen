@@ -19,4 +19,4 @@ http.createServer((frage, antwort) => {
     if (fehler) { antwort.writeHead(404).end('Nicht gefunden'); return; }
     antwort.writeHead(200, { 'content-type': MIME[path.extname(datei).slice(1)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(inhalt);
   });
-}).listen(PORT, () => console.log(`\n  Servus Ammersee läuft: http://localhost:${PORT}\n  Datei in spiel/ ändern, speichern, Seite neu laden. Fertig.\n`));
+}).on('upgrade', require('./live')({ drin: () => true, wer: konto.live })).listen(PORT, () => console.log(`\n  Servus Ammersee läuft: http://localhost:${PORT}\n  Datei in spiel/ ändern, speichern, Seite neu laden. Fertig.\n`));
