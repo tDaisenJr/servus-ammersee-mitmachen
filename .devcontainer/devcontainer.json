@@ -1,0 +1,8 @@
+{
+  "name": "Servus Ammersee",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postAttachCommand": "npm start",
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "Servus Ammersee", "onAutoForward": "openBrowser" } },
+  "customizations": { "codespaces": { "openFiles": ["CONTRIBUTING.md"] } }
+}

@@ -1,0 +1,5 @@
+// Home-Knopf: bricht alles ab und startet sofort eine neue Runde mit Name und Uhrenrolle
+function runde0_93() { S93.start = 0; S93.name = ''; uhrSp().an = -1; uhrAn(ich, -1); Object.assign(R93, { p: 0, k: 1, kt: 0, A: [], n: 0, z: {}, id: Date.now(), hist: {} }); $('name93').hidden = $('kom93').hidden = true; if (akt) { akt = null; entenWeg(); auftragUI(); } }
+{ const zs = zumStart; zumStart = function () { if (!lauf || S93.an) return; if (P7.an) tuerRaus(1); zs(); if (!lauf) runde0_93(); }; $('bstart').onclick = () => zumStart(); }
+function neustart93() { if (!lauf || S93.an || MM.an || MM.warte) return; zumStart(); if (!lauf) { $('los').onclick(); uhrHud(1); } }
+{ const b = document.createElement('button'); b.id = 'bhome93'; b.className = 'k'; b.title = 'Neu starten'; b.setAttribute('aria-label', 'Neu starten'); b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v9.5h11V10"/><path d="M10 19.5V14h4v5.5"/></svg>'; b.onclick = () => neustart93(); $('leiste').append(b); }

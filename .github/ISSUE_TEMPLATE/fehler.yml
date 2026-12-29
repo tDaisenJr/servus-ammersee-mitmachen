@@ -1,0 +1,11 @@
+name: Fehler melden
+description: Etwas geht nicht oder sieht falsch aus
+title: "Fehler: "
+body:
+  - type: textarea
+    id: was
+    attributes: { label: "Was ist passiert?", description: "Wo warst du, was hast du gedrückt, was ist passiert? Ein Bild hilft sehr." }
+    validations: { required: true }
+  - type: input
+    id: geraet
+    attributes: { label: Gerät und Browser, placeholder: "zum Beispiel iPhone 15, Safari" }
