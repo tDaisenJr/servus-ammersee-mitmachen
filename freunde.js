@@ -3,7 +3,7 @@ const K = require('crypto');
 module.exports = function freunde({ alle, lies, schreib }) {
   const N = new Map(), DA = new Map(), POST = new Map(), WEG = 15000, HOECHST = 100, GRUSS = 8; // N: Kennung -> { id, Profil }, DA: Kennung -> letzter Ort
   const text = (t, n) => String(t ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, n), zahl = (v, a, b) => Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : 0, ganz = (v, a, b) => Math.round(zahl(v, a, b)), feld = (a, n) => Array.isArray(a) ? a.slice(0, n) : [];
-  const profil = s => { s = s || {}; const E = feld(s.eig93, 12).map(v => ganz(v, 0, 11)); return { name: text(s.name93, 20) || 'Badegast', look: ganz(s.look, 0, 3), xp: ganz(s.xp, 0, 1e9), haus: [...new Set(E)], heim: ganz(s.heim93, 0, 11) }; };
+  const profil = s => { s = s || {}; const E = feld(s.eig93, 12).map(v => ganz(v, 0, 11)); return { name: text(s.name93, 20) || 'Badegast', look: ganz(s.look, 0, 4), xp: ganz(s.xp, 0, 1e9), haus: [...new Set(E)], heim: ganz(s.heim93, 0, 11) }; };
   const wohn = s => { const p = profil(s), H = {}; for (const i of p.haus) { const Z = s.hi93 && s.hi93[i]; if (Array.isArray(Z)) H[i] = Z.slice(0, 24).map(z => [text(z && z[0], 14).replace(/[^a-z0-9]/gi, ''), ganz(z && z[1], 0, 5)]); } return { name: p.name, haus: p.haus, heim: p.heim, hs: ganz(s.hs93, 0, 9973), hi: H, uhren: Array.isArray(s.uhr && s.uhr.hab) ? Math.min(999, s.uhr.hab.length) : 0 }; };
   const code = () => K.randomBytes(6).toString('hex');
   const fest = (id, k) => { let neu = 0; if (!k.f) { k.f = { id: code(), mit: code(), fr: [], an: [] }; neu = 1; } N.set(k.f.id, { id, ...profil(k.stand) }); return neu; };

@@ -1,7 +1,7 @@
 // Prüft in ein paar Sekunden, ob das Spiel noch zusammenpasst. Aufruf: npm test
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), vm = require('vm');
 const DIR = path.join(__dirname, '..', 'spiel'), html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
-const geladen = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]).filter(n => !/^https?:/.test(n));
+const geladen = [...html.matchAll(/<script(?: async fetchpriority="low")? src="([^"]+)"/g)].map(m => m[1]).filter(n => !/^https?:/.test(n));
 const vorhanden = fs.readdirSync(DIR).filter(n => n.endsWith('.js'));
 
 test('Jedes geladene Skript gibt es', () => { for (const n of geladen) assert.ok(vorhanden.includes(n), n + ' fehlt'); });
