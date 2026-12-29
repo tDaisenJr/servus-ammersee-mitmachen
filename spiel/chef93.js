@@ -1,0 +1,11 @@
+// Testmodus: Gaudipunkte gehen nicht aus. Ob ein Code gilt, entscheidet der Server, hier steht keiner
+const CH93 = { z: '', t: 0, w: 0, voll: 999999 };
+function chefAn93() { const neu = !sp.chef93; if (neu) { sp.chef93 = { alt: sp.geld || 0 }; sp.geld = CH93.voll; } else { sp.geld = sp.chef93.alt; delete sp.chef93; } hud(); sichern(); grMs93(); if (KO93.an) koSende93(); if (GR93.ph === 'schau') schau93(GR93.i); Ton.fanfare(); meld(neu ? 'Testmodus an: Gaudipunkte unbegrenzt. Code noch einmal eingeben zum Ausschalten.' : 'Testmodus aus. Dein alter Kontostand ist zurück.', 1); }
+async function chefPruef93(c) { if (CH93.w) return false; if (typeof CHEFORT93 === 'string') { if (c === CHEFORT93) { chefAn93(); return true; } return false; } if (!KO93.an) return false; CH93.w = 1; try { const r = await koRuf93('chef', { code: c }); if (r.s === 200 && r.d.ok) { chefAn93(); return true; } } catch { } finally { CH93.w = 0; } return false; }
+// Dieses Skript lädt als erstes, damit der Code auf jeder Seite ankommt. Das Auffüllen hängt sich erst ganz am Ende ein
+addEventListener('load', () => { const ta = taler; taler = function (n) { ta(n); if (sp.chef93 && sp.geld !== CH93.voll) { sp.geld = CH93.voll; hud(); sichern(); grMs93(); } }; });
+{
+  const text = e => /INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '');
+  addEventListener('keydown', e => { if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || text(e) || !$('konto93').hidden) return; if (!/^\d$/.test(e.key)) { CH93.z = ''; return; } const j = performance.now(); if (j - CH93.t > 1800) CH93.z = ''; CH93.t = j; CH93.z = (CH93.z + e.key).slice(-5); if (CH93.z.length === 5) { const c = CH93.z; CH93.z = ''; chefPruef93(c); setTimeout(() => dispatchEvent(new KeyboardEvent('keydown', { key: 'Unidentified' })), 0); } }, true); // die letzte 1 soll nicht mit einer 8 oder 9 danach den Jet rufen
+  // Am Handy: ins Suchfeld der Karte tippen
+  addEventListener('input', e => { const i = e.target; if (!i?.closest?.('#karte') || !/^\d{5}$/.test(i.value)) return; const c = i.value; chefPruef93(c).then(ok => { if (ok && i.value === c) { i.value = ''; i.dispatchEvent(new Event('input', { bubbles: true })); i.blur(); } }); }, true); }

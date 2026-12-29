@@ -1,7 +1,7 @@
 // Konten mit Mail und Passwort. Die Mailadresse selbst wird nie gespeichert, nur ein Prüfwert. Ein Konto ist eine Datei.
 const fs = require('fs'), path = require('path'), K = require('crypto'), { promisify } = require('util');
 const scrypt = promisify(K.scrypt), MAX = 600000, KONTEN = 2000, TAGE = 180;
-module.exports = function konten({ ordner, geheim }) {
+module.exports = function konten({ ordner, geheim, chef = {} }) {
   let an = false;
   try { fs.mkdirSync(ordner, { recursive: true }); fs.accessSync(ordner, fs.constants.W_OK); an = true; } catch { console.log('Konten aus: kein Speicherort'); }
   const hmac = t => K.createHmac('sha256', geheim).update(t).digest('hex'), sha = t => K.createHash('sha256').update(t).digest('hex');
@@ -54,6 +54,12 @@ module.exports = function konten({ ordner, geheim }) {
         const o = await koerper(q, MAX), n = stand(o.stand), w = wer(q); if (!n || !w) { antwort(r, 400, { fehler: 'Der Spielstand ist unvollständig.' }); return true; }
         if (!o.trotzdem && o.rev !== w.k.rev) { antwort(r, 409, { rev: w.k.rev, stand: w.k.stand, t: w.k.t, von: w.k.von }); return true; }
         w.k.stand = n; w.k.von = geraet(o.von); w.k.rev++; w.k.t = Date.now(); schreib(w.id, w.k); antwort(r, 200, { rev: w.k.rev }); return true;
+      }
+      // Testmodus: nur mit dem richtigen Code und nur im Konto des Besitzers
+      if (was === 'chef') {
+        const mein = !!chef.mail && !!chef.code && w0.id === hmac('mail:' + String(chef.mail).trim().toLowerCase()); if (!mein) { antwort(r, 403, { ok: 0 }); return true; }
+        if (zuviel('c' + w0.id, 30, 600000)) { antwort(r, 429, { ok: 0 }); return true; }
+        const o = await koerper(q, 200), ok = K.timingSafeEqual(Buffer.from(sha(String(o.code || '')), 'hex'), Buffer.from(sha(String(chef.code)), 'hex')); antwort(r, ok ? 200 : 403, { ok: ok ? 1 : 0 }); return true;
       }
       if (was === 'abmelden') { const w = wer(q); if (w) { w.k.sitz = w.k.sitz.filter(e => e.t !== w.s); schreib(w.id, w.k); } antwort(r, 200, { an: 0 }, keks(q, '', 0)); return true; }
       if (was === 'loeschen') { if (zuviel('k' + w0.id, 12, 900000)) { antwort(r, 429, { fehler: 'Zu viele Versuche. Bitte später noch einmal.' }); return true; } const o = await koerper(q, 4000), h = await pruef(String(o.pass || '').slice(0, 200), w0.k.salz); if (!K.timingSafeEqual(h, Buffer.from(w0.k.h, 'hex'))) { antwort(r, 401, { fehler: 'Das Passwort stimmt nicht.' }); return true; } fs.unlinkSync(datei(w0.id)); antwort(r, 200, { an: 0 }, keks(q, '', 0)); return true; }
