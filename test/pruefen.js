@@ -18,3 +18,26 @@ test('Keine Zugangsdaten im Projekt', () => {
   const alle = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => /^(node_modules|\.git|three\.min\.js)$/.test(e.name) ? [] : e.isDirectory() ? alle(path.join(d, e.name)) : [path.join(d, e.name)]);
   for (const f of alle(path.join(__dirname, '..')).filter(f => /\.(js|html|md|json|yml)$/.test(f))) assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /ghp_[A-Za-z0-9]{20}|sk-[A-Za-z0-9]{20}|SERVUS-[A-Z0-9]{4}-/, f);
 });
+
+/* ---------- Konten: anlegen, anmelden, speichern, Passwort vergessen, löschen ---------- */
+const http = require('node:http'), os = require('node:os');
+test('Konto: der ganze Weg', async () => {
+  const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'konto-')), konto = require('../konto')({ ordner, geheim: 'nur-fuer-den-test' });
+  const server = http.createServer((q, r) => { konto(q, r, q.url); }).listen(0, '127.0.0.1'); await new Promise(ok => server.once('listening', ok));
+  let keks = ''; const ruf = async (was, daten) => { const r = await fetch(`http://127.0.0.1:${server.address().port}/konto/${was}`, { method: daten ? 'POST' : 'GET', headers: { 'content-type': 'application/json', cookie: keks }, body: daten && JSON.stringify(daten) }); const k = r.headers.get('set-cookie'); if (k) keks = k.split(';')[0]; return [r.status, await r.json()]; };
+  try {
+    const mail = 'Resi@example.org', pass = 'breze-am-steg';
+    assert.equal((await ruf('neu', { mail, pass: 'kurz' }))[0], 400, 'kurzes Passwort');
+    const [s1, neu] = await ruf('neu', { mail, pass, stand: { geld: 5 } }); assert.equal(s1, 200); assert.match(neu.code, /^(\w{4}-){3}\w{4}$/);
+    assert.equal((await ruf('neu', { mail, pass }))[0], 409, 'Mail doppelt');
+    assert.equal((await ruf('stand', { rev: 1, stand: { geld: 120, eig93: [0] } }))[1].rev, 2);
+    assert.equal((await ruf('stand', { rev: 1, stand: { geld: 1 } }))[0], 409, 'alter Stand darf nichts überschreiben');
+    keks = ''; assert.equal((await ruf('stand', { rev: 2, stand: {} }))[0], 401, 'ohne Anmeldung');
+    assert.equal((await ruf('anmelden', { mail, pass: 'falsch-falsch' }))[0], 401);
+    const [, da] = await ruf('anmelden', { mail: ' resi@EXAMPLE.org ', pass }); assert.deepEqual(da.stand, { geld: 120, eig93: [0] });
+    const [s2, vg] = await ruf('vergessen', { mail, code: neu.code.toLowerCase(), pass: 'neues-passwort' }); assert.equal(s2, 200); assert.notEqual(vg.code, neu.code);
+    assert.equal((await ruf('vergessen', { mail, code: neu.code, pass: 'noch-ein-passwort' }))[0], 401, 'Ersatzcode gilt nur einmal');
+    const roh = fs.readdirSync(ordner).map(n => n + fs.readFileSync(path.join(ordner, n), 'utf8')).join(''); assert.doesNotMatch(roh, /resi|example|passwort/i, 'Mail und Passwort stehen nirgends im Klartext');
+    assert.equal((await ruf('loeschen', { pass: 'falsch' }))[0], 401); assert.equal((await ruf('loeschen', { pass: 'neues-passwort' }))[0], 200); assert.equal(fs.readdirSync(ordner).length, 0);
+  } finally { server.close(); server.closeAllConnections(); fs.rmSync(ordner, { recursive: true, force: true }); }
+});

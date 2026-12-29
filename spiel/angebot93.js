@@ -1,15 +1,15 @@
 // Umsehen: zeigt in jedem Gebäude und auf jeder Yacht, was es dort alles gibt.
 // Der Raum wird unsichtbar abgetastet: Jede Stelle wird gefragt, was man dort tun könnte. So stimmt die Liste immer.
 const AG93 = { o: null, L: [], W: [], Q: null, i: 0, auf: 0, zu: 0, ges: {}, M: [], warte: 0 };
-const AGI93 = { lift: '<path d="M6 3h12v18H6zM9.5 10 12 7l2.5 3M9.5 14l2.5 3 2.5-3"/>', tun: '<path d="m12 3.5 2.5 5.6 6 .6-4.5 4 1.3 6-5.3-3.1-5.3 3.1 1.3-6-4.5-4 6-.6z"/>', wer: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4.5 4-6.5 7.5-6.500s6.7 2 7.5 6.5"/>', sitz: '<path d="M6 12V5.500h12V12M4 12h16v5H4zM6 17v3M18 17v3"/>', nimm: '<path d="M5 8h14l-1 12H6zM8.5 8a3.5 3.5 0 0 1 7 0"/>', bild: '<path d="M4 5h16v14H4zM7 16l3.5-5 2.5 3 2-2 2.5 4"/>', ort: '<path d="M12 21c4.5-5 6.5-8 6.5-11a6.5 6.5 0 0 0-13 0c0 3 2 6 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', tuer: '<path d="M6 21V3h12v18M3 21h18M14.5 12v.5"/>' };
-const agArt93 = t => /Aufzug|Treppenhaus|Unter Deck|Leiter|Treppe|Oberdeck|Hinauf|nach (oben|unten)/i.test(t) && !/^Hinauf an Deck/.test(t) ? 'lift' : /^(Mit .* reden|.*fragen$)/.test(t) ? 'wer' : /Platz nehmen|setzen|Hinsetzen|Auf die Liege/i.test(t) ? 'sitz' : /einstecken|mitnehmen|stibitzen/i.test(t) ? 'nimm' : /^(Bild|Skulptur) ansehen/.test(t) ? 'bild' : / in den Korb/.test(t) ? 'korb' : /^(Hinaus|Zurück|Hinauf an Deck|Aussteigen|Raus)/i.test(t) ? 'tuer' : 'tun';
-const AGR93 = { lift: 0, chef: 1, tun: 2, korb: 3, wer: 4, sitz: 5, bild: 6, nimm: 7, tuer: 8 };
-AGI93.chef = AGI93.wer; AGI93.korb = AGI93.nimm;
-const AGG93 = { wer: [3, n => `${n} Leute zum Reden`], bild: [1, n => `${n} Kunstwerke ansehen`], nimm: [2, n => `${n} Dinge zum Einstecken`], korb: [3, n => `${n} Sachen für den Einkaufskorb`] };
+const AGI93 = { lift: '<path d="M6 3h12v18H6zM9.5 10 12 7l2.5 3M9.5 14l2.5 3 2.5-3"/>', tun: '<path d="m12 3.5 2.5 5.6 6 .6-4.5 4 1.3 6-5.3-3.1-5.3 3.1 1.3-6-4.5-4 6-.6z"/>', wer: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-4.5 4-6.5 7.5-6.500s6.7 2 7.5 6.5"/>', sitz: '<path d="M6 12V5.500h12V12M4 12h16v5H4zM6 17v3M18 17v3"/>', nimm: '<path d="M5 8h14l-1 12H6zM8.5 8a3.5 3.5 0 0 1 7 0"/>', bild: '<path d="M4 5h16v14H4zM7 16l3.5-5 2.5 3 2-2 2.5 4"/>', ort: '<path d="M12 21c4.5-5 6.5-8 6.5-11a6.5 6.5 0 0 0-13 0c0 3 2 6 6.5 11z"/><circle cx="12" cy="10" r="2.3"/>', raum: '<path d="M4 20V4h16v16zM4 12h7M15 12h5M12 4v4M12 16v4"/>', tuer: '<path d="M6 21V3h12v18M3 21h18M14.5 12v.5"/>' };
+const agArt93 = t => /umgestalten$/.test(t) ? 'umbau' : /Steuerstand$|^Ans Steuer$|selbst steuern$/.test(t) ? 'steuer' : /Aufzug|Treppenhaus|Unter Deck|Leiter|Treppe|Oberdeck|Hinauf|nach (oben|unten)/i.test(t) && !/^Hinauf an Deck/.test(t) ? 'lift' : /^(Mit .* reden|.*fragen$)/.test(t) ? 'wer' : /Platz nehmen|setzen|Hinsetzen|Auf die Liege/i.test(t) ? 'sitz' : /einstecken|mitnehmen|stibitzen/i.test(t) ? 'nimm' : /^(Bild|Skulptur) ansehen/.test(t) ? 'bild' : / in den Korb/.test(t) ? 'korb' : /^(Hinaus|Zurück|Hinauf an Deck|Aussteigen|Raus)/i.test(t) ? 'tuer' : 'tun';
+const AGR93 = { umbau: 3.5, steuer: -2, raum: -1, lift: 0, chef: 1, tun: 2, korb: 3, wer: 4, sitz: 5, bild: 6, nimm: 7, tuer: 8 };
+AGI93.steuer = '<circle cx="12" cy="12" r="6.5"/><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7"/>'; AGI93.umbau = '<path d="M4 20l9-9M13 11l-3-3 5-4 5 5-4 5z"/>'; AGI93.chef = AGI93.wer; AGI93.korb = AGI93.nimm;
+const AGG93 = { umbau: [1, n => `${n} Zimmer umgestalten`], raum: [0, n => `${n} Räume, direkt hingehen`], wer: [3, n => `${n} Leute zum Reden`], bild: [1, n => `${n} Kunstwerke ansehen`], nimm: [2, n => `${n} Dinge zum Einstecken`], korb: [3, n => `${n} Sachen für den Einkaufskorb`] };
 /* ---------- Wo bin ich? ---------- */
 function agOrt93() {
   if (!lauf || S93.an || MM.an || GR93.ph || me.mode !== 'walk' && me.mode !== 'lounge') return null;
-  if (P7.an) return P7.s && !P7.w ? { k: 'p' + P7.an.typ + (P7.an.n || '') + (P7.an.i ?? ''), n: P7.s.o?.n || P7.an.n, o: O7, w: 13.4, d: O7.d, zc: O7.zc } : null;
+  if (P7.an) return P7.s && !P7.w ? { k: 'p' + P7.an.typ + (P7.an.n || '') + (P7.an.i ?? ''), n: P7.s.o?.n || P7.an.n, o: O7, w: P7.g93 ? P7.g93.W : 13.4, d: O7.d, zc: O7.zc } : null;
   const r = me.raum; if (r && r.w && r.d) return { k: 'r' + r.n + r.X.toFixed(0), n: r.n, o: r, w: r.w - .8, d: r.d - .6, zc: r.zc || 0 };
   const Yd = yachtDa93(); if (Yd) return { k: 'y' + Yd.id, n: Yd.n, Y: Yd }; if (me.mode === 'walk' && !me.swim && !WF.an && !offen()) return { k: 'frei', n: 'Draußen', frei: 1 };
   return null;
@@ -26,7 +26,7 @@ function agPlan93(A) {
     if (S.nieder) K.push([S.nieder[0], Y.H, S.nieder[1]]);
     for (const q of K) for (const [a, b] of [[0, 0], [.7, 0], [-.7, 0], [0, .7], [0, -.7]]) { const [x, z] = ywe(Y, q[0] + a, q[2] + b), y = boden(x, z, q[1] + .7); if (Math.abs(y - q[1]) < 1.1) p(x, z, y); }
     const H = [...new Set(K.map(q => Math.round(q[1])))].slice(0, 5); for (const h of H) for (let v = -Y.L / 2 + 1; v < Y.L / 2 - 1; v += 3) for (const u of Y.B > 6 ? [-3, 0, 3] : [-1, 1]) { const [x, z] = ywe(Y, u, v), y = boden(x, z, h + .8); if (Math.abs(y - h) < .8) p(x, z, y); }
-  } else { const s = A.w * A.d > 260 ? 1.3 : .95, y = me.y; for (let v = A.zc - A.d / 2 + .5; v < A.zc + A.d / 2; v += s) for (let u = -A.w / 2 + .4; u < A.w / 2; u += s) { const [x, z] = lok(A.o, u, v); p(x, z, y); } }
+  } else { const s = A.w * A.d > 900 ? 1.6 : A.w * A.d > 260 ? 1.3 : .95, y = me.y; for (let v = A.zc - A.d / 2 + .5; v < A.zc + A.d / 2; v += s) for (let u = -A.w / 2 + .4; u < A.w / 2; u += s) { const [x, z] = lok(A.o, u, v); p(x, z, y); } }
   return W;
 }
 function agFrag93(x, z, y) { const a = [me.x, me.z, me.y, me.mode]; me.x = x; me.z = z; me.y = y; me.mode = 'walk'; let q = null; try { q = sucheZiel(); } catch { } [me.x, me.z, me.y, me.mode] = a; return q; }
@@ -42,11 +42,13 @@ function agFertig93() {
   const wer = P7.an?.wer; for (const g of L) if (g.t === 'Ansprechen') { g.a = 'chef'; g.n = wer ? `${wer} ansprechen: fragen, bestellen, mitmachen` : 'Personal ansprechen'; }
   // Doppelte Namen zusammenlegen: „Mit Mathis reden“ ist derselbe wie „Mit Gärtner Mathis reden“
   const nam = g => g.t.replace(/^Mit (.*) reden$/, '$1'), W9 = L.filter(g => g.a === 'wer'); for (const g of W9) { const k = nam(g); if (wer && L.some(q => q.a === 'chef') && wer.endsWith(k) || W9.some(q => q !== g && nam(q).endsWith(' ' + k))) g.weg = 1; }
-  for (let i = L.length; i--;) if (L[i].weg) L.splice(i, 1); for (const a in AGG93) { const K = L.filter(g => g.a === a), [m, f] = AGG93[a]; if (K.length <= m) continue; for (const g of K) L.splice(L.indexOf(g), 1); L.push({ t: f(K.length), a, K, p: K[0].p }); }
-  L.sort((a, b) => AGR93[a.a] - AGR93[b.a]);
+  for (let i = L.length; i--;) if (L[i].weg) L.splice(i, 1); if (P7.an) for (const r of P7.g93?.R || []) { const p = [O7.X + r.p[0], O7.Z + r.p[1], O7.y + .02]; L.push({ t: r.n, a: 'raum', p, r, P: [], f: r.f || (() => blende87(() => { me.x = p[0]; me.z = p[1]; me.y = me.fallAb = p[2]; me.v = me.vy = 0; me.h = kam.yaw = Math.PI; me.luft = false; })) }); }
+  if (A.o.Y) { const Y = A.o.Y; for (let i = L.length; i--;) if (L[i].a === 'steuer') L.splice(i, 1); const h = Y.st.helm; if (h) { const [x, z] = ywe(Y, h[0], h[2]); L.push({ t: 'Diese Yacht selbst steuern', a: 'steuer', p: [x, z, h[1]], P: [], f: () => yDirekt93(Y) }); } }
+  A.R = L.filter(g => g.a === 'raum'); for (const a in AGG93) { const K = L.filter(g => g.a === a), [m, f] = AGG93[a]; if (K.length <= m) continue; for (const g of K) L.splice(L.indexOf(g), 1); L.push({ t: f(K.length), a, K, p: K[0].p }); }
+  L.sort((a, b) => AGR93[a.a] - AGR93[b.a]); const rg = L.find(g => g.a === 'raum'); if (rg && !touch) rg.off = !A.ges[A.o.k];
   A.L = L; agBild93(); agPunkte93(); const neu = !A.ges[A.o.k]; A.ges[A.o.k] = 1; if (neu && agZahl93() > 1) { A.auf = 1; A.zu = 7.5; agBild93(); }
 }
-const agZahl93 = () => AG93.L.reduce((n, g) => n + (g.a === 'tuer' ? 0 : g.B ? g.B.length : g.K ? g.K.length : 1), 0);
+const agZahl93 = () => AG93.L.reduce((n, g) => n + (g.a === 'tuer' || g.a === 'raum' ? 0 : g.B ? g.B.length : g.K ? g.K.length : 1), 0);
 /* ---------- Hingehen und machen ---------- */
 function agGeh93(g, b) {
   if (offen() || P7.w) return; AG93.auf = 0; agBild93(); if (b) { Ton.p(1318, .3, 'sine', .07); return b[1](); }

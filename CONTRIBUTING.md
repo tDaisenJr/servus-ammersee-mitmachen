@@ -36,6 +36,10 @@ to6i entscheidet, was übernommen wird. Fehler und Ideen ohne Code gehören unte
 | `grund93.js` | Startseite, Grundstücke, Hausbau |
 | `gross93.js` | große Innenräume: Backstube, Festsaal, Fahrzeughalle und mehr |
 | `plaetze93.js`, `match.js`, `golf.js` | Fußball und Golf |
+| `heim93.js`, `heimplus93.js`, `prepper93.js` | das eigene Haus, Zimmer für Zimmer |
+| `konto93.js`, `../konto.js` | Gaudi Card, Anmelden, Spielstand |
+| `rennen89.js`, `rennort93.js` | Seerennen und Oldtimertreffen |
+| `npcleben93.js` | Gesten, Gangarten, Begrüßungen |
 | `tour93.js`, `angebot93.js` | Karte mit Zielen, Liste „Umsehen“ |
 
 Die Zahl am Ende mancher Namen (`yacht89`) sagt nur, in welcher Ausbaustufe die Datei dazukam.

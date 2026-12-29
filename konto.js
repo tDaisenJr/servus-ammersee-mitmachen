@@ -1,0 +1,64 @@
+// Konten mit Mail und Passwort. Die Mailadresse selbst wird nie gespeichert, nur ein Prüfwert. Ein Konto ist eine Datei.
+const fs = require('fs'), path = require('path'), K = require('crypto'), { promisify } = require('util');
+const scrypt = promisify(K.scrypt), MAX = 600000, KONTEN = 2000, TAGE = 180;
+module.exports = function konten({ ordner, geheim }) {
+  let an = false;
+  try { fs.mkdirSync(ordner, { recursive: true }); fs.accessSync(ordner, fs.constants.W_OK); an = true; } catch { console.log('Konten aus: kein Speicherort'); }
+  const hmac = t => K.createHmac('sha256', geheim).update(t).digest('hex'), sha = t => K.createHash('sha256').update(t).digest('hex');
+  const datei = id => path.join(ordner, id + '.json'), lies = id => { try { return JSON.parse(fs.readFileSync(datei(id), 'utf8')); } catch { return null; } };
+  const schreib = (id, k) => { const t = datei(id) + '.' + K.randomBytes(4).toString('hex') + '.neu'; fs.writeFileSync(t, JSON.stringify(k), { mode: 0o600 }); fs.renameSync(t, datei(id)); };
+  const V = new Map(), zuviel = (s, n, ms) => { const j = Date.now(), v = V.get(s); if (!v || v.bis < j) { V.set(s, { n: 1, bis: j + ms }); return false; } return ++v.n > n; };
+  setInterval(() => { for (const [s, v] of V) if (v.bis < Date.now()) V.delete(s); }, 600000).unref();
+  let reihe = Promise.resolve(), offen = 0; // Passwörter nacheinander prüfen, das hält den Server auch unter Last wach
+  const pruef = (p, salz) => { if (offen > 20) return Promise.reject(new Error('voll')); offen++; const f = reihe.then(() => scrypt(p, salz, 32)); reihe = f.catch(() => { }).finally(() => { offen--; }); return f; };
+  const antwort = (r, s, o, h) => { r.writeHead(s, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...h }); r.end(JSON.stringify(o)); };
+  const koerper = (q, max) => new Promise((ja, nein) => { const L = []; let n = 0; q.on('data', d => { n += d.length; if (n > max) { nein(new Error('gross')); q.destroy(); } else L.push(d); }); q.on('end', () => { try { const o = JSON.parse(Buffer.concat(L).toString('utf8')); o && typeof o === 'object' && !Array.isArray(o) ? ja(o) : nein(new Error('form')); } catch { nein(new Error('form')); } }); q.on('error', nein); });
+  const keks = (q, wert, tage) => ({ 'set-cookie': `konto=${wert}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${tage * 86400}${q.headers['x-forwarded-proto'] === 'https' ? '; Secure' : ''}` });
+  const wer = q => { const m = /(?:^|; )konto=([0-9a-f]{64})\.([0-9a-f]{64})/.exec(q.headers.cookie || ''); if (!m) return null; const k = lies(m[1]); if (!k) return null; const s = sha(m[2]), e = k.sitz.find(e => e.t === s && e.bis > Date.now()); return e ? { id: m[1], k, s } : null; };
+  const sitzung = (id, k) => { const t = K.randomBytes(32).toString('hex'); k.sitz = k.sitz.filter(e => e.bis > Date.now()).slice(-9); k.sitz.push({ t: sha(t), bis: Date.now() + TAGE * 864e5 }); schreib(id, k); return id + '.' + t; };
+  const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', neuCode = () => { let c = ''; for (let i = 0; i < 16; i++) c += (i && i % 4 === 0 ? '-' : '') + ABC[K.randomInt(ABC.length)]; return c; }, codeWert = c => hmac('code:' + String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
+  const geraet = v => /^[0-9a-f]{16}$/.test(v) ? v : '';
+  const stand = o => o && typeof o === 'object' && !Array.isArray(o) ? o : null;
+  return async function (q, r, p) {
+    if (!p.startsWith('/konto/')) return false;
+    const ip = String(q.headers['x-real-ip'] || q.socket.remoteAddress), was = p.slice(7);
+    if (!an) { antwort(r, 503, { aus: 1 }); return true; }
+    try {
+      if (was === 'ich' && q.method === 'GET') { const w = wer(q); antwort(r, 200, w ? { an: 1, rev: w.k.rev, stand: w.k.stand, t: w.k.t, von: w.k.von } : { an: 0 }); return true; }
+      if (q.method !== 'POST' || !/^application\/json/.test(q.headers['content-type'] || '')) { antwort(r, 405, { fehler: 'Das geht so nicht.' }); return true; }
+      if (was === 'anmelden' || was === 'neu' || was === 'vergessen') {
+        if (zuviel('v' + ip, 40, 600000)) { antwort(r, 429, { fehler: 'Zu viele Versuche. Bitte in zehn Minuten noch einmal.' }); return true; }
+        const o = await koerper(q, was === 'neu' ? MAX : 4000), mail = String(o.mail || '').trim().toLowerCase(), pass = String(o.pass || '');
+        if (mail.length > 200 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { antwort(r, 400, { fehler: 'Diese Mailadresse sieht nicht richtig aus.' }); return true; }
+        if (pass.length < 8 || pass.length > 200) { antwort(r, 400, { fehler: 'Das Passwort braucht mindestens acht Zeichen.' }); return true; }
+        const id = hmac('mail:' + mail);
+        if (was === 'neu') {
+          if (zuviel('n' + ip, 10, 3600000) || fs.readdirSync(ordner).length > KONTEN) { antwort(r, 429, { fehler: 'Gerade gibt es zu viele neue Konten. Bitte später noch einmal.' }); return true; }
+          const salz = K.randomBytes(16).toString('hex'), h = (await pruef(pass, salz)).toString('hex');
+          if (fs.existsSync(datei(id))) { antwort(r, 409, { fehler: 'Diese Mail hat schon ein Konto. Melde dich einfach an.' }); return true; }
+          const code = neuCode(), k = { salz, h, code: codeWert(code), von: geraet(o.von), stand: stand(o.stand), rev: 1, t: Date.now(), sitz: [] }; antwort(r, 200, { an: 1, rev: 1, code }, keks(q, sitzung(id, k), TAGE)); return true;
+        }
+        if (zuviel('k' + id, 12, 900000)) { antwort(r, 429, { fehler: 'Zu viele Versuche für dieses Konto. Bitte in einer Viertelstunde noch einmal.' }); return true; }
+        if (was === 'vergessen') {
+          const v = lies(id), c = codeWert(o.code); if (!v || !v.code || !K.timingSafeEqual(Buffer.from(c, 'hex'), Buffer.from(v.code, 'hex'))) { antwort(r, 401, { fehler: 'Mail oder Ersatzcode stimmt nicht.' }); return true; }
+          const salz = K.randomBytes(16).toString('hex'), h = (await pruef(pass, salz)).toString('hex'), k = lies(id); if (!k || k.code !== v.code) { antwort(r, 401, { fehler: 'Mail oder Ersatzcode stimmt nicht.' }); return true; }
+          const code = neuCode(); k.salz = salz; k.h = h; k.code = codeWert(code); k.sitz = []; antwort(r, 200, { an: 1, rev: k.rev, stand: k.stand, t: k.t, code }, keks(q, sitzung(id, k), TAGE)); return true;
+        }
+        const k0 = lies(id), h = await pruef(pass, k0 ? k0.salz : '00'), gut = !!k0 && K.timingSafeEqual(h, Buffer.from(k0.h, 'hex'));
+        if (!gut) { antwort(r, 401, { fehler: 'Mail oder Passwort stimmt nicht.' }); return true; }
+        V.delete('k' + id); const k = lies(id); antwort(r, 200, { an: 1, rev: k.rev, stand: k.stand, t: k.t }, keks(q, sitzung(id, k), TAGE)); return true;
+      }
+      const w0 = wer(q); if (!w0) { antwort(r, 401, { fehler: 'Du bist nicht mehr angemeldet.' }); return true; }
+      if (was === 'stand') {
+        if (zuviel('s' + w0.id, 240, 600000)) { antwort(r, 429, { fehler: 'Etwas langsamer, bitte.' }); return true; }
+        const o = await koerper(q, MAX), n = stand(o.stand), w = wer(q); if (!n || !w) { antwort(r, 400, { fehler: 'Der Spielstand ist unvollständig.' }); return true; }
+        if (!o.trotzdem && o.rev !== w.k.rev) { antwort(r, 409, { rev: w.k.rev, stand: w.k.stand, t: w.k.t, von: w.k.von }); return true; }
+        w.k.stand = n; w.k.von = geraet(o.von); w.k.rev++; w.k.t = Date.now(); schreib(w.id, w.k); antwort(r, 200, { rev: w.k.rev }); return true;
+      }
+      if (was === 'abmelden') { const w = wer(q); if (w) { w.k.sitz = w.k.sitz.filter(e => e.t !== w.s); schreib(w.id, w.k); } antwort(r, 200, { an: 0 }, keks(q, '', 0)); return true; }
+      if (was === 'loeschen') { if (zuviel('k' + w0.id, 12, 900000)) { antwort(r, 429, { fehler: 'Zu viele Versuche. Bitte später noch einmal.' }); return true; } const o = await koerper(q, 4000), h = await pruef(String(o.pass || '').slice(0, 200), w0.k.salz); if (!K.timingSafeEqual(h, Buffer.from(w0.k.h, 'hex'))) { antwort(r, 401, { fehler: 'Das Passwort stimmt nicht.' }); return true; } fs.unlinkSync(datei(w0.id)); antwort(r, 200, { an: 0 }, keks(q, '', 0)); return true; }
+      antwort(r, 404, { fehler: 'Gibt es nicht.' });
+    } catch (e) { if (!r.headersSent) antwort(r, e.message === 'gross' ? 413 : e.message === 'voll' ? 503 : e.message === 'form' ? 400 : 500, { fehler: e.message === 'voll' ? 'Gerade ist viel los. Bitte gleich noch einmal.' : 'Das hat nicht geklappt. Bitte noch einmal versuchen.' }); if (!['gross', 'voll', 'form'].includes(e.message)) console.error('Konto:', e.message); }
+    return true;
+  };
+};

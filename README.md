@@ -22,6 +22,16 @@ Alles läuft im Browser, ohne Installation. Ich baue nicht gern allein. Schau re
 
 Fünf Grundstücke am Wasser sind frei. Das günstigste kostet 120 Gaudipunkte, und du hast null. Also Zeitung austragen, eine Uhr stibitzen oder Beute verkaufen, bis das Haus steht.
 
+## Und dann richtest du dich ein
+
+![Rundgang durchs eigene Haus: Wohnzimmer, Küche, Kellertreppe, Weinkeller, Waffenraum und Kinderzimmer](bilder/heim.gif)
+
+24 Zimmer auf drei Etagen, jedes begehbar. Zimmer und Einrichtungsstil suchst du selbst aus, und kein Haus gleicht dem anderen.
+
+![Neun Zimmer: Wohnzimmer, zwei Küchen, Schlafzimmer, Kinderzimmer, Uhrenzimmer, Weinkeller, Vorratslager und Bunker](bilder/zimmer.jpg)
+
+Im Keller warten ein Gewölbe voller Fässer und ein Vorratslager mit 34 Dingen zum Sammeln. Falls der See mal kommt.
+
 ## Oder worauf hast du sonst Lust?
 
 ![Startseite mit elf Bildern: Yacht fahren, Haie sehen, Seerennen, Biergarten und mehr](bilder/start.jpg)
@@ -40,7 +50,23 @@ Zu Beginn suchst du dir eine Uhr aus. Die trägst du das ganze Spiel. Weitere ho
 
 ![Gaudi Card am Steuerstand vorzeigen, dann legt die Yacht ab](bilder/yacht.gif)
 
-13 Yachten liegen auf dem See, alle begehbar, mit Kunst, Pool und Personal. Zeig am Steuerstand deine Gaudi Card, und der Kapitän macht dir Platz.
+13 Yachten liegen auf dem See, alle begehbar, mit Kunst, Pool und Personal. Zeig deine Gaudi Card, und du stehst direkt am Steuer.
+
+### Eine Karte für alles
+
+![Die Gaudi Card mit Rang, Stempeln und direkten Wegen zu Yacht, Privatjet, Segelclub und Zuhause](bilder/gaudicard.jpg)
+
+Die Gaudi Card öffnet Yachten, Jets und Clubs. Wer oft spielt, steigt im Rang auf und bekommt mehr zurück. Stempel verfallen nie, auch wenn du mal zwei Wochen Pause machst.
+
+### Seerennen, in jedem Ort
+
+![Start in Utting: Gegner, Zuschauer und Zielbogen](bilder/rennen.gif)
+
+An 16 Orten kannst du dich anmelden. Mit Rennwagen, Oldtimer, Bulldog oder dem Auto, in dem du gerade sitzt.
+
+![Oldtimertreffen auf der Wiese bei Dießen](bilder/oldtimer.jpg)
+
+Beim Oldtimertreffen in Dießen stehen 36 Autos. Einsteigen erlaubt.
 
 ### Auf der Straße und auf dem Wasser
 
@@ -104,9 +130,10 @@ Personen, Clubs, Firmen und Uhren im Spiel sind erfunden. Es wird getrunken, ger
 |---|---|
 | **0** Pakete | nur Three.js, und das liegt schon dabei |
 | **0** Bauschritte | Datei speichern, Seite neu laden, fertig |
-| **157** Skripte | jedes für ein Thema: Boote, Wetter, Hotel, Haie |
+| **164** Skripte | jedes für ein Thema: Boote, Wetter, Hotel, Haie |
 | **13** Yachten | begehbar und fahrbar |
 | **177** Tierarten | unter Wasser, mit eigenem Verhalten |
+| **24** Zimmer | im eigenen Haus, dazu 45 Bereiche in Läden, Hotels und Wachen |
 
 ```mermaid
 %%{init: {'theme':'base','themeVariables':{'primaryColor':'#0f4a66','primaryTextColor':'#ffffff','primaryBorderColor':'#0a3448','lineColor':'#6f8794','clusterBkg':'#dfe9ee','clusterBorder':'#a9bdc7','titleColor':'#0a3448','edgeLabelBackground':'#0f4a66'}}}%%
@@ -173,6 +200,49 @@ Name, Gehäuse, Zifferblatt, Band, Zeiger, Muster, Preis, Fundort und ein Satz d
 </details>
 
 <details>
+<summary><b>Wie dein Spielstand gespeichert wird</b></summary>
+<br>
+
+Ohne Konto liegt alles in deinem Browser. Mit Konto liegt es zusätzlich auf dem Server, auf dem das Spiel läuft. Startest du es hier selbst, ist das dein eigener Rechner, im Ordner `daten/`.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0f4a66','primaryTextColor':'#ffffff','primaryBorderColor':'#0a3448','lineColor':'#6f8794','clusterBkg':'#dfe9ee','clusterBorder':'#a9bdc7','titleColor':'#0a3448','edgeLabelBackground':'#0f4a66'}}}%%
+sequenceDiagram
+  participant S as Spiel
+  participant K as konto.js
+  participant D as Datei
+  S->>K: Mail und Passwort
+  K->>D: nur Prüfwerte, kein Klartext
+  K-->>S: Ersatzcode zum Aufschreiben
+  loop alle 15 Sekunden, wenn sich etwas ändert
+    S->>K: Spielstand mit Nummer
+    K-->>S: gespeichert, oder: woanders weitergespielt
+  end
+```
+
+Die Mailadresse wird nie gespeichert, nur ein Prüfwert davon. Spielst du auf zwei Geräten, fragt das Spiel, welcher Stand gelten soll. Siehe `konto.js`, 90 Zeilen ohne ein einziges Paket.
+
+</details>
+
+<details>
+<summary><b>Ein Zimmer in vier Zeilen</b></summary>
+<br>
+
+Jedes Zimmer ist eine Funktion in `spiel/heim93.js`. So fängt ein neues an:
+
+```js
+hsauna(q) {
+  q.b.box('#b5824c', 0, 1.2, -3, 3, 2.4, 2);   // die Kabine
+  q.K(0, -3, 1.6, 1.1);                        // hier läuft man nicht durch
+  q.H(0, -1.5, 'In die Sauna gehen', () => meld('85 Grad. Herrlich.'), 1.4);
+}
+```
+
+Name in `GN93` eintragen, und es steht im Haus zur Auswahl.
+
+</details>
+
+<details>
 <summary><b>Warum sich das Fahren gut anfühlt</b></summary>
 <br>
 
@@ -189,6 +259,8 @@ Hier kann ich Hilfe brauchen. Mit **Übernehmen** sagst du Bescheid, damit niema
 | **Deine eigene Uhr**<br>Eine Zeile in der Liste, und sie liegt in der Uhrenrolle. Bitte ein eigener Entwurf, keine echte Marke. | leicht | `spiel/uhren93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Deine%20eigene%20Uhr&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Neue Sprüche für die Leute am See**<br>Je Ort gibt es Sätze, die man im Vorbeigehen hört. Mehr davon, gern auf Bairisch. | leicht | `spiel/spiel.js`, `spiel/gespraeche.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Neue%20Spr%C3%BCche%20f%C3%BCr%20die%20Leute%20am%20See&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Ein neues Ziel auf der Karte**<br>Die Karte hat elf Ziele. Was fehlt? | leicht | `spiel/tour93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Ein%20neues%20Ziel%20auf%20der%20Karte&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
+| **Ein neues Zimmer fürs eigene Haus**<br>Sauna, Sternwarte, Tonstudio? Ein Zimmer ist eine Funktion. | leicht | `spiel/heim93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Ein%20neues%20Zimmer%20f%C3%BCrs%20eigene%20Haus&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
+| **Eine neue Geste für die Leute**<br>30 gibt es: niesen, strecken, Eis schlecken. Eine Zeile je Geste. | leicht | `spiel/npcleben93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Eine%20neue%20Geste%20f%C3%BCr%20die%20Leute&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Ein sechstes Grundstück**<br>Eine Zeile: Name, Ort, Preis, Lage und Haus. | leicht | `spiel/grund93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Ein%20sechstes%20Grundst%C3%BCck&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Ein neuer Bereich für Innenräume**<br>Zum Beispiel eine Sternwarte oder ein Tonstudio. 32 Bereiche gibt es schon als Vorlage. | mittel | `spiel/gross93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Ein%20neuer%20Bereich%20f%C3%BCr%20Innenr%C3%A4ume&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
 | **Handy im Querformat**<br>Listen und Knöpfe brauchen dort mehr Platz. | mittel | `spiel/index.html`, `spiel/angebot93.js` | [Übernehmen](https://github.com/tDaisenJr/servus-ammersee-mitmachen/issues/new?title=Ich%20%C3%BCbernehme%3A%20Handy%20im%20Querformat&body=Ich%20m%C3%B6chte%20diese%20Aufgabe%20bauen.%0A%0ASo%20w%C3%BCrde%20ich%20es%20angehen%3A%20) |
@@ -206,6 +278,6 @@ Etwas anderes im Kopf? [Schlag es vor](https://github.com/tDaisenJr/servus-ammer
 
 Ich schaue mir jeden Vorschlag selbst an und entscheide, was ins Spiel kommt. Nichts geht von allein live. Wenn du unsicher bist, frag einfach, bevor du lange baust.
 
-Befehle, Dateien und Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md).
+Befehle, Dateien und Hausregeln stehen in [CONTRIBUTING.md](CONTRIBUTING.md), was neu ist in [CHANGELOG.md](CHANGELOG.md). Eine Sicherheitslücke gefunden? Bitte so melden, wie es in [SECURITY.md](SECURITY.md) steht.
 
 Mitmachen darf jeder. Die Rechte am Spiel bleiben bei mir (to6i), eine eigene Veröffentlichung bitte vorher absprechen. Für Three.js gilt dessen Lizenz, sie liegt in `spiel/three-lizenz.txt`.
