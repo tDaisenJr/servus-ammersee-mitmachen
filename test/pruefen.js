@@ -41,3 +41,20 @@ test('Konto: der ganze Weg', async () => {
     assert.equal((await ruf('loeschen', { pass: 'falsch' }))[0], 401); assert.equal((await ruf('loeschen', { pass: 'neues-passwort' }))[0], 200); assert.equal(fs.readdirSync(ordner).length, 0);
   } finally { server.close(); server.closeAllConnections(); fs.rmSync(ordner, { recursive: true, force: true }); }
 });
+
+/* ---------- Freunde: einladen, sehen, grüßen, besuchen, beenden ---------- */
+test('Freunde: einladen, sehen, grüßen, besuchen', async () => {
+  const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'freunde-')), konto = require('../konto')({ ordner, geheim: 'nur-fuer-den-test' });
+  const server = http.createServer((q, r) => { konto(q, r, q.url); }).listen(0, '127.0.0.1'); await new Promise(ok => server.once('listening', ok));
+  const wer = () => { let keks = ''; return async (was, daten) => { const r = await fetch(`http://127.0.0.1:${server.address().port}/konto/${was}`, { method: daten ? 'POST' : 'GET', headers: { 'content-type': 'application/json', cookie: keks }, body: daten && JSON.stringify(daten) }); const c = r.headers.get('set-cookie'); if (c) keks = c.split(';')[0]; return [r.status, await r.json()]; }; };
+  try {
+    const resi = wer(), kai = wer(), pass = 'breze-am-steg'; await resi('neu', { mail: 'resi@example.org', pass, stand: { name93: 'Resi', eig93: [2], hs93: 7 } }); await kai('neu', { mail: 'kai@example.org', pass, stand: { name93: 'Kai<b>' } });
+    const [, r] = await resi('freunde'), [, k0] = await kai('freunde'); assert.equal((await kai('besuch', { f: r.ich }))[0], 403, 'Besuch nur unter Freunden');
+    assert.equal((await kai('freund', { tu: 'link', f: '000000000000' }))[0], 404); const [s1, k] = await kai('freund', { tu: 'link', f: r.mit }); assert.equal(s1, 200); assert.equal(k.fr[0].name, 'Resi'); assert.deepEqual(k.fr[0].haus, [2]);
+    await kai('da', { x: 5, z: 6, was: 'segelt', ort: 'Utting' }); const [, r2] = await resi('da', { x: 1, z: 2, was: 'ist zu Fuß unterwegs' }); assert.equal(r2.fr[0].was, 'segelt'); assert.equal(r2.fr[0].name, 'Kaib'); assert.equal(r2.post[0].a, 'neu');
+    await kai('da', { x: 5, z: 6, sicht: 2 }); assert.equal((await resi('freunde'))[1].fr[0].da, 0, 'unsichtbar heißt unsichtbar');
+    assert.equal((await kai('gruss', { f: r.ich, n: 1 }))[0], 200); assert.equal((await kai('besuch', { f: r.ich }))[1].hs, 7);
+    const roh = JSON.stringify([k, r2, k0]); assert.doesNotMatch(roh, /example\.org|stand|salz/, 'keine Mail, kein Spielstand');
+    await resi('freund', { tu: 'weg', f: k.ich }); assert.equal((await kai('freunde'))[1].fr.length, 0);
+  } finally { server.close(); }
+});

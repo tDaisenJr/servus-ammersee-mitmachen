@@ -7,6 +7,7 @@ module.exports = function konten({ ordner, geheim, chef = {} }) {
   const hmac = t => K.createHmac('sha256', geheim).update(t).digest('hex'), sha = t => K.createHash('sha256').update(t).digest('hex');
   const datei = id => path.join(ordner, id + '.json'), lies = id => { try { return JSON.parse(fs.readFileSync(datei(id), 'utf8')); } catch { return null; } };
   const schreib = (id, k) => { const t = datei(id) + '.' + K.randomBytes(4).toString('hex') + '.neu'; fs.writeFileSync(t, JSON.stringify(k), { mode: 0o600 }); fs.renameSync(t, datei(id)); };
+  const FR = require('./freunde')({ alle: () => an ? fs.readdirSync(ordner).filter(n => /^[0-9a-f]{64}\.json$/.test(n)).map(n => n.slice(0, 64)) : [], lies, schreib });
   const V = new Map(), zuviel = (s, n, ms) => { const j = Date.now(), v = V.get(s); if (!v || v.bis < j) { V.set(s, { n: 1, bis: j + ms }); return false; } return ++v.n > n; };
   setInterval(() => { for (const [s, v] of V) if (v.bis < Date.now()) V.delete(s); }, 600000).unref();
   let reihe = Promise.resolve(), offen = 0; // Passwörter nacheinander prüfen, das hält den Server auch unter Last wach
@@ -53,8 +54,9 @@ module.exports = function konten({ ordner, geheim, chef = {} }) {
         if (zuviel('s' + w0.id, 240, 600000)) { antwort(r, 429, { fehler: 'Etwas langsamer, bitte.' }); return true; }
         const o = await koerper(q, MAX), n = stand(o.stand), w = wer(q); if (!n || !w) { antwort(r, 400, { fehler: 'Der Spielstand ist unvollständig.' }); return true; }
         if (!o.trotzdem && o.rev !== w.k.rev) { antwort(r, 409, { rev: w.k.rev, stand: w.k.stand, t: w.k.t, von: w.k.von }); return true; }
-        w.k.stand = n; w.k.von = geraet(o.von); w.k.rev++; w.k.t = Date.now(); schreib(w.id, w.k); antwort(r, 200, { rev: w.k.rev }); return true;
+        w.k.stand = n; w.k.von = geraet(o.von); w.k.rev++; w.k.t = Date.now(); schreib(w.id, w.k); FR.merke(w.id, w.k); antwort(r, 200, { rev: w.k.rev }); return true;
       }
+      if (['freunde', 'da', 'freund', 'gruss', 'besuch'].includes(was)) { const [s, o] = await FR.ruf(was, w0, n => koerper(q, n), zuviel); antwort(r, s, o); return true; }
       // Testmodus: nur mit dem richtigen Code und nur im Konto des Besitzers
       if (was === 'chef') {
         const mein = !!chef.mail && !!chef.code && w0.id === hmac('mail:' + String(chef.mail).trim().toLowerCase()); if (!mein) { antwort(r, 403, { ok: 0 }); return true; }
@@ -62,7 +64,7 @@ module.exports = function konten({ ordner, geheim, chef = {} }) {
         const o = await koerper(q, 200), ok = K.timingSafeEqual(Buffer.from(sha(String(o.code || '')), 'hex'), Buffer.from(sha(String(chef.code)), 'hex')); antwort(r, ok ? 200 : 403, { ok: ok ? 1 : 0 }); return true;
       }
       if (was === 'abmelden') { const w = wer(q); if (w) { w.k.sitz = w.k.sitz.filter(e => e.t !== w.s); schreib(w.id, w.k); } antwort(r, 200, { an: 0 }, keks(q, '', 0)); return true; }
-      if (was === 'loeschen') { if (zuviel('k' + w0.id, 12, 900000)) { antwort(r, 429, { fehler: 'Zu viele Versuche. Bitte später noch einmal.' }); return true; } const o = await koerper(q, 4000), h = await pruef(String(o.pass || '').slice(0, 200), w0.k.salz); if (!K.timingSafeEqual(h, Buffer.from(w0.k.h, 'hex'))) { antwort(r, 401, { fehler: 'Das Passwort stimmt nicht.' }); return true; } fs.unlinkSync(datei(w0.id)); antwort(r, 200, { an: 0 }, keks(q, '', 0)); return true; }
+      if (was === 'loeschen') { if (zuviel('k' + w0.id, 12, 900000)) { antwort(r, 429, { fehler: 'Zu viele Versuche. Bitte später noch einmal.' }); return true; } const o = await koerper(q, 4000), h = await pruef(String(o.pass || '').slice(0, 200), w0.k.salz); if (!K.timingSafeEqual(h, Buffer.from(w0.k.h, 'hex'))) { antwort(r, 401, { fehler: 'Das Passwort stimmt nicht.' }); return true; } fs.unlinkSync(datei(w0.id)); FR.weg(w0.k); antwort(r, 200, { an: 0 }, keks(q, '', 0)); return true; }
       antwort(r, 404, { fehler: 'Gibt es nicht.' });
     } catch (e) { if (!r.headersSent) antwort(r, e.message === 'gross' ? 413 : e.message === 'voll' ? 503 : e.message === 'form' ? 400 : 500, { fehler: e.message === 'voll' ? 'Gerade ist viel los. Bitte gleich noch einmal.' : 'Das hat nicht geklappt. Bitte noch einmal versuchen.' }); if (!['gross', 'voll', 'form'].includes(e.message)) console.error('Konto:', e.message); }
     return true;
