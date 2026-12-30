@@ -3,6 +3,8 @@
 ## 30. Dezember 2026: Zusammen am See
 
 - Echter Mehrspieler: Alle sehen sich live, auch ohne Konto. Zusammen fahren, grüßen, springen und jubeln.
+- Gemeinsame Runden: Rennen, Angeln, Tauchen und Turmspringen. Einer macht auf, alle machen mit.
+- Neuer Startknopf „Mit Freunden spielen“.
 
 ## 29. Dezember 2026, Nacht: Nach Hause
 

@@ -20,7 +20,7 @@ module.exports = function konten({ ordner, geheim, chef = {} }) {
   const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', neuCode = () => { let c = ''; for (let i = 0; i < 16; i++) c += (i && i % 4 === 0 ? '-' : '') + ABC[K.randomInt(ABC.length)]; return c; }, codeWert = c => hmac('code:' + String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''));
   const geraet = v => /^[0-9a-f]{16}$/.test(v) ? v : '';
   const stand = o => o && typeof o === 'object' && !Array.isArray(o) ? o : null;
-  konto.live = q => { const w = wer(q); return w && w.k.f ? { f: w.k.f.id, fr: w.k.f.fr } : null; }; // für die Live-Verbindung: nur Kennung und Freunde
+  konto.live = q => { const w = wer(q); return w ? { f: w.k.f?.id || '', fr: w.k.f?.fr || [], chef: !!chef.mail && w.id === hmac('mail:' + String(chef.mail).trim().toLowerCase()) } : null; }; // für die Live-Verbindung: nur Kennung und Freunde
   return konto;
   async function konto(q, r, p) {
     if (!p.startsWith('/konto/')) return false;
