@@ -1,5 +1,5 @@
 // Fahrzeuge in Garagen und Hallen: einsteigen und losfahren, wie bei jedem anderen auch
-const gaTyp94 = () => { const i = (sp.hs93 || 0) % 6; return [['cabrio', 'nmon', 'nriv', 'nabe', 'nkei', 'nnac'][i], ['#d9363e', '#22384e', '#c9a45a', '#e86aa0', '#2f9e8f', '#fbfaf6'][i]]; };
+let gaTyp94 = () => { const i = (sp.hs93 || 0) % 6; return [['cabrio', 'nmon', 'nriv', 'nabe', 'nkei', 'nnac'][i], ['#d9363e', '#22384e', '#c9a45a', '#e86aa0', '#2f9e8f', '#fbfaf6'][i]]; };
 const gaMotor94 = () => { for (let i = 0; i < 3; i++) Ton.p(60 + i * 12, .5, 'sawtooth', .16, i * .3, 190 + i * 40); }, gaPlatz94 = o => [...lok(o, 6.75, -1.45), o.ry];
 function gaNeu94(typ, farbe, x, z, h) { const g = auto(typ, farbe), a = einAuto(g, typ, x, z, h); g.position.set(x, a.y, z); g.rotation.y = h; scene.add(g); autos.push(a); return a; }
 /* Der Wagen am eigenen Haus steht wirklich in der Garage. Ist er weit weg geparkt, kommt er wieder heim */

@@ -2,6 +2,9 @@
 
 ## 30. Dezember 2026: Zusammen am See
 
+- Umkleide: zehn Figuren auf einer Bühne am See und ein eigener Spruch auf dem Pulli.
+- Garage: jedes Auto, Boot und Flugzeug aussuchen und losfahren.
+- Bewegungen und Physik der Filme überarbeitet.
 - Echter Mehrspieler: Alle sehen sich live, auch ohne Konto. Zusammen fahren, grüßen, springen und jubeln.
 - Gemeinsame Runden: Rennen, Angeln, Tauchen und Turmspringen. Einer macht auf, alle machen mit.
 - Neuer Startknopf „Mit Freunden spielen“.

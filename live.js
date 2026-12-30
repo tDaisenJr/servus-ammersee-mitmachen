@@ -7,7 +7,7 @@ module.exports = function live({ drin, wer, ip = q => q.socket.remoteAddress }) 
   const sende = (c, o) => { if (c.s.destroyed) return; if (c.s.writableLength > 262144) return weg(c); const r = rahmen(typeof o === 'string' ? o : JSON.stringify(o)); if (r) c.s.write(r); };
   const weg = c => { if (!S.delete(c.i)) return; raus(c); c.s.destroy(); for (const q of S.values()) sende(q, { w: c.i }); };
   const sieht = (a, b) => b.sicht === 0 || b.sicht === 1 && !!a.f && b.fr.has(a.f); // darf a den Spieler b sehen?
-  const kopf = (a, c) => ({ i: c.i, n: c.n, l: c.l, f: a.f && c.fr.has(a.f) ? c.f : '', fr: a.f && c.fr.has(a.f) ? 1 : 0 });
+  const kopf = (a, c) => ({ i: c.i, n: c.n, l: c.l, m: c.m || 0, f: a.f && c.fr.has(a.f) ? c.f : '', fr: a.f && c.fr.has(a.f) ? 1 : 0 });
   // Gemeinsame Runden: Rennen, Angeln, Tauchen, Springen. Der Server gibt Start und Ende vor, damit alle dieselbe Uhr haben.
   const ART = { rennen: 720, angeln: 150, tauchen: 200, sprung: 130 }, RU = new Map();
   const stand = r => JSON.stringify({ r: { art: r.art, opt: r.opt, nr: r.nr, ph: r.ph, st: r.st, en: r.en, L: [...r.L].map(([i, p]) => [i, p.n, p.w, p.da]) } });
@@ -25,7 +25,7 @@ module.exports = function live({ drin, wer, ip = q => q.socket.remoteAddress }) 
   function nachricht(c, o) {
     if (o.r && typeof o.r === 'object') return runde(c, o.r);
     if (o.p) { const p = o.p; if (!Array.isArray(p) || p.length > 40) return; c.p = p.slice(0, 40).map((v, i) => i === 0 ? text(v, 60) : i === 1 ? text(v, 60) : i === 2 ? text(v, 40) : zahl(v, -9999, 9999)); c.x = c.p[3] || 0; c.z = c.p[5] || 0; c.neu = 1; c.zp = Date.now(); return; }
-    if (o.h) { const n = text(o.h.n, 20), l = Math.max(0, Math.min(9, o.h.l | 0)), s = Math.max(0, Math.min(2, o.h.s | 0)), vor = c.sicht; c.n = n && n !== 'Badegast' ? n : 'Badegast ' + c.i % 100; c.l = l; c.sicht = s; for (const q of S.values()) if (q !== c) { if (sieht(q, c)) sende(q, { k: kopf(q, c) }); else if (vor !== s) sende(q, { w: c.i }); } return; }
+    if (o.h) { const n = text(o.h.n, 20), l = Math.max(0, Math.min(9, o.h.l | 0)), s = Math.max(0, Math.min(2, o.h.s | 0)), vor = c.sicht; c.n = n && n !== 'Badegast' ? n : 'Badegast ' + c.i % 100; c.l = l; c.m = Array.isArray(o.h.m) && text(o.h.m[0], 24) ? [text(o.h.m[0], 24), Math.max(0, Math.min(2, o.h.m[1] | 0))] : 0; c.sicht = s; for (const q of S.values()) if (q !== c) { if (sieht(q, c)) sende(q, { k: kopf(q, c) }); else if (vor !== s) sende(q, { w: c.i }); } return; }
     if (o.g) { const z = S.get(o.g.zu | 0), n = Math.max(0, Math.min(9, o.g.n | 0)); for (const q of z ? [z] : S.values()) if (q !== c && sieht(q, c)) sende(q, { g: { i: c.i, n } }); return; }
     if (o.e) { const e = { a: text(o.e.a, 12), t: text(o.e.t, 40), z: zahl(o.e.z, -99, 9999) }; if (!/^(sprung|film|grill|schlange|koenig|perle|fang)$/.test(e.a) || Date.now() < c.ez) return; c.ez = Date.now() + 2500; for (const q of S.values()) if (q !== c && sieht(q, c)) sende(q, { e: { i: c.i, ...e } }); } }
   setInterval(() => { const j = Date.now(); let runde = (nachricht.r = (nachricht.r || 0) + 1); for (const a of S.values()) { const L = []; for (const c of S.values()) { if (c === a || !c.p || !sieht(a, c)) continue; const d = Math.hypot(c.x - a.x, c.z - a.z); if (c.neu ? d < NAH || runde % 12 === c.i % 12 : runde % 25 === c.i % 25) L.push([c.i, ...c.p]); } if (L.length) sende(a, { t: j, l: L }); } for (const c of S.values()) c.neu = 0; }, TAKT).unref();
