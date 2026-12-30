@@ -287,3 +287,12 @@ html.mitcode body #cfauf{display:grid!important}
 html body #start:not(.hoch) #startk{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}html body #start:not(.hoch) #startk::before{grid-column:1/3;font-size:14px;padding-bottom:4px}
 html body #start:not(.hoch) footer{white-space:normal;font-size:10px;bottom:6px}html body #start:not(.hoch) #menue{bottom:38px}html body #start:not(.hoch) #los{font-size:22px;padding:.45em .8em}html body #start:not(.hoch) h1{font-size:clamp(40px,14.5vh,74px)}}
 @media(max-height:520px) and (min-width:621px){html body.touch #tipp{bottom:22px}html body.touch #btacho{bottom:80px}html body.touch #fbt89{bottom:82px;width:min(430px,calc(100vw - 340px))}html body #ort{left:calc(50% - 40px);padding:9px 24px 8px;font-size:25px}html body #meld{left:calc(50% - 20px);width:62vw}html body #ort.da ~ #meld{top:92px}html body #meld div{font-size:15px;padding:7px 15px}html body .touch #tacho{bottom:104px}html body #gap89{top:12px;left:44%;width:min(300px,42vw)}html body #gap89 canvas{width:92px}}
+#reden .knopf.hout94,#reden .knopf.hout94:not(:first-child):not(.hell){display:flex;align-items:center;gap:11px;background:#9c2f3c;color:#fff;font-weight:800;font-size:20px}
+#reden .knopf.hout94:not(:first-child):not(.hell):hover{background:#7f222e;color:#fff}
+.hout94 svg{width:34px;height:34px;flex:none;transform-origin:50% 90%;animation:hout94 2.6s ease-in-out infinite}
+.hout94:hover svg{animation-duration:.5s}
+@keyframes hout94{0%,70%,100%{transform:none}76%{transform:rotate(-14deg) translateY(-3px)}84%{transform:rotate(13deg) translateY(-4px)}92%{transform:rotate(-7deg)}}
+@media (prefers-reduced-motion:reduce){.hout94 svg{animation:none}}
+.hy94 .ms93 #schl94,.hy94.ms93 #schl94{display:none!important}
+.hou94 #mini{visibility:hidden}
+.hou94.hy94 #wel94,.hou94 .hy94 #wel94{padding-inline:11px;font-size:13px}

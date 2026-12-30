@@ -2,6 +2,9 @@
 
 ## 30. Dezember 2026: Zusammen am See
 
+- Sesshaft werden: Alle am See haben eine Familie und erzählen davon. Grundstück suchen, mit der Maklerin verhandeln, Helfer fürs Haus finden, Einweihung feiern, Familie einziehen lassen.
+- Neuer Knopf „Heist out!“ in jedem Gespräch: raus aus dem Satz, rein in die Flucht vom Segelclub in Dießen.
+- Kinder mit echten Kinderproportionen, alle Figuren mit richtigen Händen.
 - Alle Köpfe neu modelliert: Schädel, Lider, Nase, Lippen, Ohren und richtige Frisuren.
 - Helikopter-Knopf: von überall einsteigen, in der Luft landet er.
 - Natürlicher Gang ohne rutschende Füße, ruhige Köpfe, und Leute laufen nicht mehr ineinander.

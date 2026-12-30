@@ -108,8 +108,8 @@ function figur({ haut = '#f3c39b', haar = '#6b4226', hemd = '#e0353f', hose = '#
   const kopf = teil(b => { kopfBau94(b, { haut, haar, hut, rock, bart, brille, frisur, schal, ernst }, ZG);
   }); kopf.position.y = 1.66; K.add(kopf);
   const glied = (x, y, fn) => { const m = teil(fn); m.position.set(x, y, 0); K.add(m); return m; };
-  const arm = b => b.cyl(hemd, 0, .045, 0, .09, .05, .055, 9).cyl(hemd, 0, -.1, 0, .1, .26, .09, 9).cyl(haut, 0, -.32, 0, .075, .26, .075, 9).ball(haut, 0, -.48, 0, .1).cyl(dunkelK(hemd), 0, -.225, 0, .094, .03, .092, 9).ball(haut, 0, -.5, .09, .035, .055, .035, 0, .5).ball(haut, 0, -.565, .01, .06, .045, .075), bein = b => b.cyl(rock ? haut : hose, 0, -.12, 0, .12, .28, .11, 7).cyl('#fff', 0, -.36, 0, .09, .26, .09, 7).box('#4a2f1c', 0, -.53, .05, .19, .14, .33);
-  G.p = { K, kopf, al: glied(-.36, 1.26, arm), ar: glied(.36, 1.26, arm), bl: glied(-.15, .6, bein), br: glied(.15, .6, bein) };
+  const arm = b => b.cyl(hemd, 0, .045, 0, .09, .05, .055, 9).cyl(hemd, 0, -.1, 0, .1, .26, .09, 9).cyl(haut, 0, -.32, 0, .075, .26, .075, 9).cyl(dunkelK(hemd), 0, -.225, 0, .094, .03, .092, 9), hand = s => b => { arm(b); finger94(b, haut, s, -.45); }, bein = b => b.cyl(rock ? haut : hose, 0, -.12, 0, .12, .28, .11, 7).cyl('#fff', 0, -.36, 0, .09, .26, .09, 7).box('#4a2f1c', 0, -.53, .05, .19, .14, .33);
+  G.o94 = { haut, haar, hemd, hose, hut, rock, bart, modern, brille, frisur, muster, schal, ernst }; G.p = { K, kopf, al: glied(-.36, 1.26, hand(1)), ar: glied(.36, 1.26, hand(-1)), bl: glied(-.15, .6, bein), br: glied(.15, .6, bein) };
   if (Z) { K.scale.set(Z.br2, Z.gr, Z.br2); kopf.scale.set(Z.kn / Z.br2, Z.kn / Z.gr, Z.kn / Z.br2); G.zug = Z; G.haut = haut; G.wach = 1; } else if (!ernst) { G.zug = ZG; G.haut = haut; G.wach = 1; G.gr94 = 1; }
   return G;
 }
