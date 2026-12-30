@@ -7,6 +7,7 @@
 - Neuer Startknopf „Mit Freunden spielen“.
 - Handy neu gestaltet: Startseite zum Wischen, freier Daumenstick, aufgeräumte Anzeige, große Tasten, Vollbild und eigenes App-Zeichen.
 - Das Spiel lässt sich als App auf den Startbildschirm legen.
+- Neue Startmission „Der Austern-Heist“: abtauchen, Austern holen, grillen, Trickshot, Fluchtwagen.
 - Austernfilm neu: Der Strahl hat echte Physik, reißt ab, tropft und landet im See.
 
 ## 29. Dezember 2026, Nacht: Nach Hause
