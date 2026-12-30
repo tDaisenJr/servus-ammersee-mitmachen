@@ -5,6 +5,7 @@
 - Echter Mehrspieler: Alle sehen sich live, auch ohne Konto. Zusammen fahren, grüßen, springen und jubeln.
 - Gemeinsame Runden: Rennen, Angeln, Tauchen und Turmspringen. Einer macht auf, alle machen mit.
 - Neuer Startknopf „Mit Freunden spielen“.
+- Handy neu gestaltet: Startseite zum Wischen, freier Daumenstick, aufgeräumte Anzeige, große Tasten, Vollbild und eigenes App-Zeichen.
 
 ## 29. Dezember 2026, Nacht: Nach Hause
 

@@ -1,7 +1,7 @@
 // Startet das Spiel auf dem eigenen Rechner oder in Codespaces. Keine Pakete nötig.
 const http = require('http'), krypto = require('crypto'), fs = require('fs'), path = require('path');
 const DIR = path.join(__dirname, 'spiel'), PORT = process.env.PORT || 3000;
-const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', txt: 'text/plain; charset=utf-8' };
+const MIME = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', webmanifest: 'application/manifest+json', png: 'image/png', jpg: 'image/jpeg', txt: 'text/plain; charset=utf-8' };
 
 // Konten zum Ausprobieren: alles bleibt im Ordner daten/ auf deinem Rechner
 const DATEN = path.join(__dirname, 'daten'), SCHLUESSEL = path.join(DATEN, 'geheim.txt');
