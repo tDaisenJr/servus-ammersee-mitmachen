@@ -2,6 +2,8 @@
 
 ## 30. Dezember 2026: Zusammen am See
 
+- Helikopter-Knopf: von überall einsteigen, in der Luft landet er.
+- Natürlicher Gang ohne rutschende Füße, ruhige Köpfe, und Leute laufen nicht mehr ineinander.
 - Knopf „In die Welt“: aus jeder Mission und jedem Film direkt aussteigen und frei weiterspielen.
 - Umkleide: zehn Figuren auf einer Bühne am See und ein eigener Spruch auf dem Pulli.
 - Garage: jedes Auto, Boot und Flugzeug aussuchen und losfahren.
