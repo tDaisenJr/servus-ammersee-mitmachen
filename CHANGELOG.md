@@ -2,6 +2,7 @@
 
 ## 30. Dezember 2026: Zusammen am See
 
+- Alle Köpfe neu modelliert: Schädel, Lider, Nase, Lippen, Ohren und richtige Frisuren.
 - Helikopter-Knopf: von überall einsteigen, in der Luft landet er.
 - Natürlicher Gang ohne rutschende Füße, ruhige Köpfe, und Leute laufen nicht mehr ineinander.
 - Knopf „In die Welt“: aus jeder Mission und jedem Film direkt aussteigen und frei weiterspielen.

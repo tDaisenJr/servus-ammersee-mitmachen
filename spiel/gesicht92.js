@@ -1,6 +1,6 @@
 // Lebendige Gesichter: blinzeln, sprechen, hinschauen, atmen, kleine Gesten. Nur bei Figuren in der Nähe
 const GES92 = { L: [], t: 0 };
-function gesBau92(g) { const Z = g.zug, a = Z.ab, w = Z.au, k = g.p.kopf, lid = teil(b => { for (const s of [-1, 1]) b.ball(g.haut, s * a, .03, .312, .092 * w, .106 * w, .078, 1).ball(dunkelK(g.haut), s * a, .03 - .045 * w, .366, .066 * w, .011, .02); }), mund = teil(b => b.ball('#5a1a20', 0, 0, 0, .072, .052, .03, 1).ball('#d9736a', 0, -.022, .012, .045, .022, .022).box('#ffffff', 0, .03, .02, .085, .018, .014)); lid.castShadow = mund.castShadow = false; lid.visible = mund.visible = false; mund.position.set(Z.ms * .5, -.158, .322); k.add(lid, mund); return g.ges = { lid, mund, n: 1 + Math.random() * 4, b: 0, ky: 0, kx: 0, g: Math.random() * 20, ph: Math.random() * 9, gr: Z.gr }; }
+const gesBau92 = g => gesBau94(g);
 const GEST92 = [
   (p, f) => { p.ar.rotation.x = -2.15 * f; p.ar.rotation.z = .12 - .55 * f; p.kopf.rotation.z = .08 * f; }, // am Kopf kratzen
   (p, f) => { p.al.rotation.z = -.12 - .62 * f; p.ar.rotation.z = .12 + .62 * f; p.al.rotation.x = p.ar.rotation.x = .28 * f; }, // Hände in die Hüften
