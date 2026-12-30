@@ -2,6 +2,7 @@
 
 ## 30. Dezember 2026: Zusammen am See
 
+- Knopf „In die Welt“: aus jeder Mission und jedem Film direkt aussteigen und frei weiterspielen.
 - Umkleide: zehn Figuren auf einer Bühne am See und ein eigener Spruch auf dem Pulli.
 - Garage: jedes Auto, Boot und Flugzeug aussuchen und losfahren.
 - Bewegungen und Physik der Filme überarbeitet.
