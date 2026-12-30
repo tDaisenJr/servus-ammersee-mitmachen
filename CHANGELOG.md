@@ -6,6 +6,7 @@
 - Gemeinsame Runden: Rennen, Angeln, Tauchen und Turmspringen. Einer macht auf, alle machen mit.
 - Neuer Startknopf „Mit Freunden spielen“.
 - Handy neu gestaltet: Startseite zum Wischen, freier Daumenstick, aufgeräumte Anzeige, große Tasten, Vollbild und eigenes App-Zeichen.
+- Das Spiel lässt sich als App auf den Startbildschirm legen.
 
 ## 29. Dezember 2026, Nacht: Nach Hause
 
