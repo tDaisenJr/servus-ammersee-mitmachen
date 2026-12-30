@@ -7,6 +7,7 @@
 - Neuer Startknopf „Mit Freunden spielen“.
 - Handy neu gestaltet: Startseite zum Wischen, freier Daumenstick, aufgeräumte Anzeige, große Tasten, Vollbild und eigenes App-Zeichen.
 - Das Spiel lässt sich als App auf den Startbildschirm legen.
+- U-Boot: Die Steuerung steht jetzt im Bild. Neuer Knopf „Austern grillen“ führt direkt an den Clubgrill.
 - Neue Startmission „Der Austern-Heist“: abtauchen, Austern holen, grillen, Trickshot, Fluchtwagen.
 - Austernfilm neu: Der Strahl hat echte Physik, reißt ab, tropft und landet im See.
 
