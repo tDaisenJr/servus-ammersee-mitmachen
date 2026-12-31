@@ -2,6 +2,7 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Zwei Tasten statt einer: F steigt ein und aus, E redet und benutzt. Reden geht jetzt auch aus dem stehenden Auto.
 - Neu: Fast jedes Haus hat einen eigenen Garten, die meisten mit begehbarem Wintergarten.
 - Neu: Selbstversorgerhof. Säen, gießen, ernten, Tiere versorgen und Vorräte verkaufen.
 - Neu: „Unterm Haus“. Ein Keller zum Ausbauen, mit Tieren, Gewächshaus und einer Radieschen-Rakete.
