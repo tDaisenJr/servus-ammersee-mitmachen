@@ -1,18 +1,14 @@
-/* Druckbild in der Welt: Flächen in satter Farbe, Schatten als schwarze Körnung, ferne Dinge bleiben ruhig. Läuft in jedem Material mit, kostet nur ein paar Rechenschritte. Muss vor dem ersten Bild geladen sein */
-const DR95 = { v: new Float32Array([1, 1, 1.5, 0]) }; // Stärke, Lichtpegel, Korngröße, Sättigung
+/* Druckbild in der Welt: Flächen in satter Farbe, Schatten in klaren Stufen, runde Dinge mit feiner Tuschekante. Kein Korn: das bleibt Logos, Knöpfen und Bildern vorbehalten. Läuft in jedem Material mit, kostet nur ein paar Rechenschritte. Muss vor dem ersten Bild geladen sein */
+const DR95 = { v: new Float32Array([1, 1, 1.5, 0]) }; // Stärke, Lichtpegel, frei, frei
 { const k = 'uDr95'; for (const n of ['lambert', 'phong', 'standard', 'physical', 'toon']) T.ShaderLib[n].uniforms[k] = { value: DR95.v }; const C = T.ShaderChunk;
   C.lights_pars_begin = `uniform vec4 uDr95;
 float drH(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec3 drInk(vec3 licht, vec3 farbe, vec3 selbst, float tiefe, float deck, float hoch, float rand) {
   float st = uDr95.x * (deck < .96 ? 0. : 1.); if (st < .02) return licht; float korn = 1. - smoothstep(22., 85., tiefe); const vec3 G = vec3(.3, .59, .11);
   vec3 ohne = max(licht - selbst, 0.); float f = max(dot(farbe, G), .015), l = dot(ohne, G) / f / uDr95.y;
-  vec2 z = floor(gl_FragCoord.xy / uDr95.z); float n = drH(z) * .72 + drH(floor(z * .5) + 7.) * .28;
-  float oben = smoothstep(.8, .97, hoch); float t = mix(smoothstep(.50, .33, l) * .22 + smoothstep(.36, .20, l) * .32 + smoothstep(.22, .06, l) * .38, smoothstep(.62, .40, l) * .42 + smoothstep(.40, .2, l) * .25, oben) * korn * mix(.12, 1., smoothstep(-.95, -.7, hoch)); t = max(t, rand * korn * 1.15);
-#ifdef KOPF95
-  t *= .22;
-#endif
-  float sch = oben * korn * smoothstep(.60, .42, l); float tinte = smoothstep(n - .04, n + .04, t * 1.08 - .045);
-  vec3 satt = max(mix(vec3(dot(farbe, G)), farbe, 1.16), 0.); vec3 ton = ohne / max(dot(ohne, G), 1e-4) * f; vec3 flach = mix(satt, ton, .4) * uDr95.y * mix(.62, 1.02, smoothstep(.16, .62, l)); flach *= mix(vec3(1.), vec3(.36, .37, .42), sch);
+  float oben = smoothstep(.8, .97, hoch); 
+  float sch = oben * korn * smoothstep(.60, .42, l); float tinte = smoothstep(.5, 1., rand) * korn * .42;
+  vec3 satt = max(mix(vec3(dot(farbe, G)), farbe, 1.16), 0.); vec3 ton = ohne / max(dot(ohne, G), 1e-4) * f; vec3 flach = mix(satt, ton, .4) * uDr95.y * (.5 + .17 * smoothstep(.10, .20, l) + .17 * smoothstep(.27, .37, l) + .18 * smoothstep(.44, .56, l)); flach *= mix(vec3(.90, .93, 1.08), vec3(1.), smoothstep(.2, .55, l)); flach *= mix(vec3(1.), vec3(.62, .64, .74), sch);
   vec3 druck = mix(flach, vec3(.017, .013, .014) * uDr95.y + satt * .035 * uDr95.y, tinte * .9);
   return mix(licht, druck + selbst, st); }
 ` + C.lights_pars_begin;
