@@ -122,7 +122,7 @@ html body #auftrag{top:186px!important}html body #meld div{max-width:min(720px,c
 /* Young Lording: die Ladeseite. Zeigt Fortschritt und Sprüche, lässt Kronen und Brezn zum Fangen fallen und deckt im Spiel jede längere Wartezeit ab */
 window.LORD94 = (() => {
   const q = s => document.querySelector(s), st = q('#start'), lo = q('#los'), o = q('#lord94'), G = {"yachtart92.js":1556,"fahrart92.js":754,"blumenart94.js":299}, L = { n: 0, wahl: '', an: 0 }; let sum = 0, tief = 0;
-  { const h = innerWidth < 640 || innerWidth < innerHeight * 1.02; st.classList.toggle('hoch', h); for (const w of document.querySelectorAll('.witz94')) { const k = [...w.children], a = Math.random() * k.length | 0; k.forEach((e, i) => e.style.setProperty('--i', (i + a) % k.length)); } }
+  { const h = (st.clientWidth || innerWidth) < innerHeight * 1.24; st.classList.toggle('hoch', h); for (const w of document.querySelectorAll('.witz94')) { const k = [...w.children], a = Math.random() * k.length | 0; k.forEach((e, i) => e.style.setProperty('--i', (i + a) % k.length)); } }
   L.f = v => { v = Math.max(L.v || 0, Math.min(1, v)); L.v = v; lo.style.setProperty('--f', Math.max(.03, v)); const e = lo.querySelector('em'); if (e) e.textContent = Math.round(v * 100) + ' %'; };
   /* Zählt fertig heruntergeladene Dateien, egal in welcher Reihenfolge sie ankommen */
   const da = u => { const n = u.split('/').pop().split('?')[0]; if (L.bereit || !/\.js$/.test(n) || /^uw(tiere|obj|neu)91/.test(n)) return; sum += G[n] || (n.includes('three') ? 130 : 12); if ((L.v || 0) < .6) L.f(Math.min(.6, sum / 4887 * .6)); };

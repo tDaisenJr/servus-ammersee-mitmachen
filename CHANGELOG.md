@@ -2,6 +2,7 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Startseite: Texte und Bilder überschneiden sich nicht mehr, auch in schmalen und fast quadratischen Fenstern.
 - Jedes Haus sieht aus der Nähe anders aus: Vorhänge, Blumenkästen, Namensschild, Wetterfahne, Ziegel, Fenster auf allen Seiten.
 - Elf neue Straßenszenen zum Mitmachen, zum Beispiel Postbote, Straßenmusik, Flohmarkt und Seilspringen.
 - Leute tragen eigene Kleidung und halten Sachen in der Hand. Bäume und Gehwege haben mehr Einzelheiten.
