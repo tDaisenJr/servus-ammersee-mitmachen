@@ -2,6 +2,7 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Figuren neu modelliert: runde Schultern, Hosen und Ärmel mit Falten, Dirndl und Lederhose, lebendigere Gesichter und Haare mit Strähnen.
 - Startseite: Texte und Bilder überschneiden sich nicht mehr, auch in schmalen und fast quadratischen Fenstern.
 - Jedes Haus sieht aus der Nähe anders aus: Vorhänge, Blumenkästen, Namensschild, Wetterfahne, Ziegel, Fenster auf allen Seiten.
 - Elf neue Straßenszenen zum Mitmachen, zum Beispiel Postbote, Straßenmusik, Flohmarkt und Seilspringen.
