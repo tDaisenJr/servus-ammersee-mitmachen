@@ -2,6 +2,13 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Neu: Fast jedes Haus hat einen eigenen Garten, die meisten mit begehbarem Wintergarten.
+- Neu: Selbstversorgerhof. Säen, gießen, ernten, Tiere versorgen und Vorräte verkaufen.
+- Neu: „Unterm Haus“. Ein Keller zum Ausbauen, mit Tieren, Gewächshaus und einer Radieschen-Rakete.
+- Rund um den See liegen Boote zum Losfahren. Am Ufer kannst du ein Boot herwinken.
+- Eingänge leuchten und haben ein großes Schild mit Bild. Einfach hineinlaufen.
+- Der Fallschirm lenkt wie beim Laufen. Im U-Boot stehen die Tasten im Bild.
+- Schatten und Kanten sehen jetzt überall aus wie gedruckt.
 - Neu: „Drinnen umsehen“. Segelclubs, Yachten, Gasthäuser und mehr mit einem Tipp betreten.
 - An offenen Türen hängt jetzt ein Schild „Komm rein“. In den Clubs ist viel mehr los.
 - Figuren neu modelliert: runde Schultern, Hosen und Ärmel mit Falten, Dirndl und Lederhose, lebendigere Gesichter und Haare mit Strähnen.
