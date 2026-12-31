@@ -2,6 +2,10 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- New „Zocken“ button: lands at the sailing club, eleven coloured columns start boat, diving, parachute, car, race and more
+- Under water: seven sunken Greek cities, temples, wrecks and fire bowls to light
+- Drawn key panel, toggle with L
+- Barns, workshops and farmhouses can be entered, parked bikes can be ridden
 - Zwei Tasten statt einer: F steigt ein und aus, E redet und benutzt. Reden geht jetzt auch aus dem stehenden Auto.
 - Neu: Fast jedes Haus hat einen eigenen Garten, die meisten mit begehbarem Wintergarten.
 - Neu: Selbstversorgerhof. Säen, gießen, ernten, Tiere versorgen und Vorräte verkaufen.
