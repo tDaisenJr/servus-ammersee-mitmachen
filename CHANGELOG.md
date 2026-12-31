@@ -2,6 +2,9 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Jedes Haus sieht aus der Nähe anders aus: Vorhänge, Blumenkästen, Namensschild, Wetterfahne, Ziegel, Fenster auf allen Seiten.
+- Elf neue Straßenszenen zum Mitmachen, zum Beispiel Postbote, Straßenmusik, Flohmarkt und Seilspringen.
+- Leute tragen eigene Kleidung und halten Sachen in der Hand. Bäume und Gehwege haben mehr Einzelheiten.
 - Neue Optik wie ein Siebdruck: satte Farben, schwarze Körnung in den Schatten, Handschrift und Ausschneidebilder. Alle Bilder sind als Formeln selbst gebaut.
 - Pferde, Kühe, Hirsche, Hunde und andere Tiere sind neu modelliert, Menschen haben Schultern, Unterarme und Waden.
 - Neuer Einstieg „Ab in den Hafen“: Figur bauen, zwischen zwei Yachten auftauchen, erster Job, erstes Geld, dann Grundstück.
