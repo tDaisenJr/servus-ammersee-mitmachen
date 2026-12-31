@@ -2,6 +2,8 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Geld wie echt: Scheine und Münzen, Kontoauszug mit Mehrwertsteuer, Notar und Grunderwerbsteuer beim Hauskauf.
+- Das Finanzamt arbeitet jetzt: Steuererklärung mit Belegen, Bescheid nach dem Tarif 2026, Einspruch und Stundung. Von den Steuern wird vor dem Amt in Dießen etwas gebaut.
 - Konto nur mit Spielname. Ein persönlicher Link, auch als QR-Code, führt auf jedem Gerät zurück ins Konto.
 - Häuser von Freunden stehen in der Welt, mit Farbe, Garten, Fahne und Familie. Einfach klingeln.
 - Ammersee-Rennen per Link: Freunde landen direkt am Start. Bestzeiten und Siege stehen in der Rennauswahl.
