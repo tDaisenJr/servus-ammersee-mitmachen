@@ -2,6 +2,8 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Nobody gets stuck any more: whoever is trapped slides to the next free spot, vehicles go back to road or water
+- Every player now sees exactly the same houses
 - 60 village barns are open: hay, goats, tractor, band, juice press, carving, dancing. One hidden horseshoe in each
 - World shading is clean now, print grain stays on logos and buttons
 - New „Zocken“ button: lands at the sailing club, eleven coloured columns start boat, diving, parachute, car, race and more

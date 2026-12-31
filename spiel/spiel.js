@@ -47,7 +47,9 @@ const SPRUECH = { _: ['Servus!', 'Griaß di!', 'Schee is’ heut am See.', 'Hast
 async function bauen() {
   const los = $('los'), bar = $('lade').firstElementChild, S2 = [['Der See läuft voll …', () => { baueGelaende(); }], ['Wiesen werden gemäht …', () => { gelaendeNetz(); wasser(); himmel(); }], ['Straßen werden geteert …', strassen], ['Häuser werden gestrichen …', () => { orte(); stege(); }], ['Schilder werden aufgestellt …', ausstattung], ['Figuren wachen auf …', figuren], ['Bäume wachsen …', natur], ['Licht an …', () => { zeichneKarte(); hud(); platz(); tageszeit(0); grasUpdate(me.x, me.z); baumSicht(me); weltTeilen(); weltFern(); ren.compile(scene, cam); }]];
   try { await Promise.race([document.fonts?.load('700 40px "Gabarito"'), new Promise(r => setTimeout(r, 1500))]); } catch { }
-  for (let i = 0; i < S2.length; i++) { LORD94.f(.6 + .4 * (i + .6) / S2.length); void bar; await new Promise(r => setTimeout(r, 30)); S2[i][1](); }
+  /* Jeder Bauschritt würfelt mit festem Anfang: bei allen steht dieselbe Welt, bei jedem Laden */
+  const echt = Math.random, fest = n => () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  for (let i = 0; i < S2.length; i++) { LORD94.f(.6 + .4 * (i + .6) / S2.length); void bar; await new Promise(r => setTimeout(r, 30)); Math.random = fest(1926 + i * 977); try { S2[i][1](); } finally { Math.random = echt; } }
   LORD94.f(1); $('lade').hidden = true; LORD94.ende(); los.disabled = false; los.textContent = sp.xp ? 'Weiterspielen' : 'Losspazieren'; t0 = performance.now(); requestAnimationFrame(bild);
 }
 const land = (x, y) => { const X = wx(x), Z = wz(y); return { x: X, z: Z, y: boden(X, Z) }; };
@@ -311,7 +313,7 @@ function takt(ms) { // ein Bild rechnen (auch für Tests aufrufbar)
   sonne.target.position.set(Math.round(me.x / 4) * 4, me.y, Math.round(me.z / 4) * 4); sonne.position.copy(sonne.target.position).addScaledVector(uSun.value, 200); SPOTS.himmel.position.set(cam.position.x, 0, cam.position.z); if (lauf) ui(dt); Ton.tick();
 }
 const sammelnWennLauf = () => { if (lauf) sammeln(); else if (!sammeln.M) { const x = me.x; me.x = 1e7; const st = sp.st, br = sp.br; sammeln(); me.x = x; } };
-let letzte = 0; function bild(t) { if (window.__stopp) return; requestAnimationFrame(bild); const ms = Math.min(60, letzte ? t - letzte : 16), roh = t - letzte; letzte = t; takt(ms); GRAIN.value = MM.an ? 0 : 1; ren.render(MM.an ? MM.sc : scene, cam); if (!MM.an) { nachBild(); spiegelBild(); }
+let letzte = 0; function bild(t) { if (window.__stopp) return; requestAnimationFrame(bild); const ms = Math.min(60, letzte ? t - letzte : 16), roh = t - letzte; letzte = t; takt(ms); GRAIN.value = 0; ren.render(MM.an ? MM.sc : scene, cam); if (!MM.an) { nachBild(); spiegelBild(); }
   if (sp.q2 === 'auto' && lauf && roh < 400) { fz += roh; if (++fn >= 90) { const f = fz / fn; if (f > 27 && stufe < 3) grafik(stufe + 1); fz = fn = 0; } } }
 
 $('farben').replaceChildren(...LOOKS.map((l, i) => { const b = document.createElement('button'); b.style.background = `linear-gradient(${l.hemd} 50%,${l.hose} 50%)`; b.setAttribute('aria-label', 'Figur ' + (i + 1)); b.setAttribute('aria-pressed', sp.look === i); b.onclick = () => { sp.look = i; [...$('farben').children].forEach((c, k) => c.setAttribute('aria-pressed', k === i)); if (ich) neueFigur(); sichern(); }; return b; }));
