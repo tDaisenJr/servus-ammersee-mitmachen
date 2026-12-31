@@ -1,4 +1,4 @@
-:root{--see:#0e4a63;--tief:#0a3448;--em:#fbfdfd;--nebel:#e3eef1;--gelb:#ffc82e;--boje:#e2472f;--rot:#e2472f;--tinte:#12303d;--ink:#12303d;--schild:"Breze8","Sansita Swashed",Georgia,serif;--text:"Breze8","Gabarito","Trebuchet MS",sans-serif}
+:root{--see:#0e4a63;--tief:#0a3448;--em:#fbfdfd;--nebel:#e3eef1;--gelb:#ffc82e;--boje:#e2472f;--rot:#e2472f;--tinte:#12303d;--ink:#12303d;--schild:"Breze8",Hand95,Georgia,serif;--text:"Breze8","Gabarito","Trebuchet MS",sans-serif}
 html,html body{font-family:var(--text);color:var(--tinte);background:#7fb6cf}
 
 /* Gestaltung: Emailleschilder der Ammersee-Dampfer. Seetief, Emailleweiß, Signalgelb, Bojenrot. Titel wie ein gemalter Schiffsname, alles andere sachlich */

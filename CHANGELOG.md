@@ -2,6 +2,9 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Neue Optik wie ein Siebdruck: satte Farben, schwarze Körnung in den Schatten, Handschrift und Ausschneidebilder. Alle Bilder sind als Formeln selbst gebaut.
+- Neuer Einstieg „Ab in den Hafen“: Figur bauen, zwischen zwei Yachten auftauchen, erster Job, erstes Geld, dann Grundstück.
+- Alle Leute in der Nähe haben jetzt Ellbogen, Knie und Knöchel. Tiere laufen auf eigenen Beinen, Autos federn.
 - Häuser kosten jetzt, was sie am Ammersee kosten, im Spiel ein Hundertstel davon. Dazu Baukredit mit Eigenkapital, Zins, Monatsrate, Extratilgung und Ratenpause.
 - Geld wie echt: Scheine und Münzen, Kontoauszug mit Mehrwertsteuer, Notar und Grunderwerbsteuer beim Hauskauf.
 - Das Finanzamt arbeitet jetzt: Steuererklärung mit Belegen, Bescheid nach dem Tarif 2026, Einspruch und Stundung. Von den Steuern wird vor dem Amt in Dießen etwas gebaut.
