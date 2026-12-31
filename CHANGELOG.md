@@ -2,6 +2,7 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Jetskis: seven kinds, rental jetties around the lake, some at every yacht, hops, spins and flips, a slalom with medals
 - Nobody gets stuck any more: whoever is trapped slides to the next free spot, vehicles go back to road or water
 - Every player now sees exactly the same houses
 - 60 village barns are open: hay, goats, tractor, band, juice press, carving, dancing. One hidden horseshoe in each
