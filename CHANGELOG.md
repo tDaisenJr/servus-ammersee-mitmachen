@@ -5,6 +5,7 @@
 - Neue Optik wie ein Siebdruck: satte Farben, schwarze Körnung in den Schatten, Handschrift und Ausschneidebilder. Alle Bilder sind als Formeln selbst gebaut.
 - Pferde, Kühe, Hirsche, Hunde und andere Tiere sind neu modelliert, Menschen haben Schultern, Unterarme und Waden.
 - Neuer Einstieg „Ab in den Hafen“: Figur bauen, zwischen zwei Yachten auftauchen, erster Job, erstes Geld, dann Grundstück.
+- Großer Durchgang: Garage, Umkleide, Rennen, Konto, Geld und alle Tafeln haben denselben Stil. Startseite passt auf Handy, Tablet und quer. Körnung lässt sich in den Einstellungen abschalten.
 - Alle Leute in der Nähe haben jetzt Ellbogen, Knie und Knöchel. Tiere laufen auf eigenen Beinen, Autos federn.
 - Häuser kosten jetzt, was sie am Ammersee kosten, im Spiel ein Hundertstel davon. Dazu Baukredit mit Eigenkapital, Zins, Monatsrate, Extratilgung und Ratenpause.
 - Geld wie echt: Scheine und Münzen, Kontoauszug mit Mehrwertsteuer, Notar und Grunderwerbsteuer beim Hauskauf.
