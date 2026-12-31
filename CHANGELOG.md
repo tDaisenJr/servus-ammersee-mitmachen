@@ -2,6 +2,8 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Neu: „Drinnen umsehen“. Segelclubs, Yachten, Gasthäuser und mehr mit einem Tipp betreten.
+- An offenen Türen hängt jetzt ein Schild „Komm rein“. In den Clubs ist viel mehr los.
 - Figuren neu modelliert: runde Schultern, Hosen und Ärmel mit Falten, Dirndl und Lederhose, lebendigere Gesichter und Haare mit Strähnen.
 - Startseite: Texte und Bilder überschneiden sich nicht mehr, auch in schmalen und fast quadratischen Fenstern.
 - Jedes Haus sieht aus der Nähe anders aus: Vorhänge, Blumenkästen, Namensschild, Wetterfahne, Ziegel, Fenster auf allen Seiten.

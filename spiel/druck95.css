@@ -244,3 +244,6 @@ html body #start#start#start#start:not(.hoch) #los,html body #start#start#start#
 @container start96 (max-width:560px) and (max-height:520px){html body #start#start#start#start:not(.hoch) #held93{height:38cqh!important;left:41%!important}}
 @container start96 (min-height:521px) and (max-width:1000px) and (min-aspect-ratio:124/100){html body #start#start#start#start:not(.hoch) #held93{height:36cqw!important;left:28%!important}}
 html body #start#start#start#start.hoch.laedt94 #hei94 img{height:76%!important;margin-top:-10px!important}
+/* Schilder in den Räumen: Papier und Tinte statt dunkler Kästen */
+html body #li93 button{border-radius:0!important;box-shadow:none!important;clip-path:polygon(0 6%,98% 0,100% 92%,2% 100%);background:var(--papier)!important;color:var(--tinte)!important}html body #li93 button::after{display:none!important}
+html body #li93 button.raum{font:400 21px/1 var(--schild)!important;padding:6px 13px 5px 9px!important}html body #li93 button.gang,html body #li93 button.steuer,html body #li93 button.tuer{background:var(--gelb)!important}html body #li93 button:focus-visible{outline:3px solid #2558b8!important}
