@@ -1,5 +1,12 @@
 # Was ist neu?
 
+## 31. Dezember 2026: Gegeneinander um den See
+
+- Konto nur mit Spielname. Ein persönlicher Link, auch als QR-Code, führt auf jedem Gerät zurück ins Konto.
+- Häuser von Freunden stehen in der Welt, mit Farbe, Garten, Fahne und Familie. Einfach klingeln.
+- Ammersee-Rennen per Link: Freunde landen direkt am Start. Bestzeiten und Siege stehen in der Rennauswahl.
+- Anzeige viel leiser: keine Kästen mehr, kleiner Text, am Handy freie Sicht.
+
 ## 30. Dezember 2026: Zusammen am See
 
 - Sesshaft werden: Alle am See haben eine Familie und erzählen davon. Grundstück suchen, mit der Maklerin verhandeln, Helfer fürs Haus finden, Einweihung feiern, Familie einziehen lassen.

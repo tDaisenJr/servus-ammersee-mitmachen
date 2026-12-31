@@ -3,7 +3,10 @@ const K = require('crypto');
 module.exports = function freunde({ alle, lies, schreib }) {
   const N = new Map(), DA = new Map(), POST = new Map(), WEG = 15000, HOECHST = 100, GRUSS = 8; // N: Kennung -> { id, Profil }, DA: Kennung -> letzter Ort
   const text = (t, n) => String(t ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, n), zahl = (v, a, b) => Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : 0, ganz = (v, a, b) => Math.round(zahl(v, a, b)), feld = (a, n) => Array.isArray(a) ? a.slice(0, n) : [];
-  const profil = s => { s = s || {}; const E = feld(s.eig93, 12).map(v => ganz(v, 0, 11)); return { name: text(s.name93, 20) || 'Badegast', look: ganz(s.look, 0, 4), xp: ganz(s.xp, 0, 1e9), haus: [...new Set(E)], heim: ganz(s.heim93, 0, 11) }; };
+  // So sieht das Haus von außen aus: Farbe, was die Helfer gebaut haben, wer dort wohnt, was auf der Fahne steht
+  const bau = (s, E) => { const S = s.se94 || {}, H = {}; for (const i of new Set(E)) H[i] = [ganz(s.hf93 && s.hf93[i], 0, 5), feld(S.hel && S.hel[i], 7).filter(k => /^(zaun|beet|bank|licht|mast|post|schaukel)$/.test(k))]; const fam = feld(S.fam, 4).filter(k => /^(oma|max|mia|hund)$/.test(k)), M = Array.isArray(s.merch94) ? text(s.merch94[0], 22) : ''; return E.length ? { h: H, fam, m: M, hs: ganz(s.hs93, 0, 9973) } : null; };
+  const zeiten = r => { const Z = {}; if (r && typeof r === 'object') for (const k of ['sport', 'alt', 'bulldog']) for (const s of ['sued', 'west', 'runde']) { const v = +r[`rennen${k}|${s}`]; if (v > 5 && v < 9999) Z[k + '|' + s] = Math.round(v * 100) / 100; } return Z; };
+  const profil = s => { s = s || {}; const E = feld(s.eig93, 12).map(v => ganz(v, 0, 11)); return { name: text(s.name93, 20) || 'Badegast', look: ganz(s.look, 0, 9), xp: ganz(s.xp, 0, 1e9), haus: [...new Set(E)], heim: ganz(s.heim93, 0, 11), hb: bau(s, E), zt: zeiten(s.rund94), sg: ganz(s.rund94 && s.rund94.siege, 0, 99999) }; };
   const wohn = s => { const p = profil(s), H = {}; for (const i of p.haus) { const Z = s.hi93 && s.hi93[i]; if (Array.isArray(Z)) H[i] = Z.slice(0, 24).map(z => [text(z && z[0], 14).replace(/[^a-z0-9]/gi, ''), ganz(z && z[1], 0, 5)]); } return { name: p.name, haus: p.haus, heim: p.heim, hs: ganz(s.hs93, 0, 9973), hi: H, uhren: Array.isArray(s.uhr && s.uhr.hab) ? Math.min(999, s.uhr.hab.length) : 0 }; };
   const code = () => K.randomBytes(6).toString('hex');
   const fest = (id, k) => { let neu = 0; if (!k.f) { k.f = { id: code(), mit: code(), fr: [], an: [] }; neu = 1; } N.set(k.f.id, { id, ...profil(k.stand) }); return neu; };
@@ -14,11 +17,11 @@ module.exports = function freunde({ alle, lies, schreib }) {
   const poste = (f, m) => { const L = POST.get(f) || []; if (L.length < 20) L.push({ ...m, t: Date.now() }); POST.set(f, L); };
   const ort = d => ({ x: d.x, z: d.z, y: d.y, h: d.h, m: d.m, was: d.was, ort: d.ort, drin: d.drin });
   const bild = (k, holen) => { const j = Date.now(), I = k.f, da = f => { const d = DA.get(f); return d && d.t > j - WEG ? d : null; }, kurz = f => { const n = N.get(f); return n ? { f, name: n.name, look: n.look } : null; };
-    const fr = I.fr.map(f => { const n = N.get(f); if (!n) return null; const d = da(f), o = d && !d.aus; return { f, name: n.name, look: n.look, xp: n.xp, haus: n.haus, heim: n.heim, da: o ? 1 : 0, ...(o ? ort(d) : {}) }; }).filter(Boolean);
+    const fr = I.fr.map(f => { const n = N.get(f); if (!n) return null; const d = da(f), o = d && !d.aus; return { f, name: n.name, look: n.look, xp: n.xp, haus: n.haus, heim: n.heim, hb: n.hb, zt: n.zt, sg: n.sg, da: o ? 1 : 0, ...(o ? ort(d) : {}) }; }).filter(Boolean);
     const leute = []; for (const [f, d] of DA) if (f !== I.id && !I.fr.includes(f) && d.t > j - WEG && !d.aus && !d.nurfr && N.has(f) && leute.length < 40) leute.push({ ...kurz(f), ...ort(d) });
     const post = holen && POST.get(I.id) || []; if (holen) POST.delete(I.id); return { ich: I.id, mit: I.mit, fr, an: I.an.map(kurz).filter(Boolean), leute, post }; };
   return {
-    neu: fest, merke: (id, k) => { if (k.f) N.set(k.f.id, { id, ...profil(k.stand) }); }, weg: k => { if (k.f) { N.delete(k.f.id); DA.delete(k.f.id); POST.delete(k.f.id); } },
+    neu: fest, konto: f => N.get(f)?.id || '', merke: (id, k) => { if (k.f) N.set(k.f.id, { id, ...profil(k.stand) }); }, weg: k => { if (k.f) { N.delete(k.f.id); DA.delete(k.f.id); POST.delete(k.f.id); } },
     async ruf(was, w, hol, viel) { // w: { id, k }
       if (!w.k.f) { fest(w.id, w.k); schreib(w.id, w.k); }
       const I = w.k.f;

@@ -58,3 +58,23 @@ test('Freunde: einladen, sehen, grüßen, besuchen', async () => {
     await resi('freund', { tu: 'weg', f: k.ich }); assert.equal((await kai('freunde'))[1].fr.length, 0);
   } finally { server.close(); }
 });
+
+/* ---------- Konto nur mit Spielname und persönlichem Link ---------- */
+test('Persönlicher Link: anlegen, zurückkommen, erneuern, Mail nachtragen', async () => {
+  let tuer = 'code-1'; const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'link-')), konto = require('../konto')({ ordner, geheim: 'nur-fuer-den-test', tuer: () => tuer });
+  const server = http.createServer((q, r) => { konto(q, r, q.url); }).listen(0, '127.0.0.1'); await new Promise(ok => server.once('listening', ok));
+  const wer = () => { let keks = ''; return async (was, daten) => { const r = await fetch(`http://127.0.0.1:${server.address().port}/konto/${was}`, { method: daten ? 'POST' : 'GET', headers: { 'content-type': 'application/json', cookie: keks }, body: daten && JSON.stringify(daten) }); const c = r.headers.get('set-cookie'); if (c) keks = c.split(';')[0]; return [r.status, await r.json()]; }; };
+  try {
+    const pc = wer(), handy = wer(), fremd = wer(); assert.equal((await pc('schnell', { stand: {} }))[0], 400, 'ohne Namen kein Konto');
+    const [s, k] = await pc('schnell', { stand: { name93: 'Resi', geld: 7, eig93: [3], hf93: { 3: 2 }, se94: { hel: { 3: ['zaun', 'quatsch'] }, fam: ['oma'] }, rund94: { 'rennensport|sued': 88.4, siege: 2 } } }); assert.equal(s, 200); assert.match(k.link, /^[0-9a-f]{12}\.[\w-]{22}$/);
+    assert.ok(!fs.readdirSync(ordner).map(n => fs.readFileSync(path.join(ordner, n), 'utf8')).join('').includes(k.link.slice(13)), 'der Link steht in keiner Datei');
+    assert.equal(konto.einlass(k.link).length, 12); tuer = 'code-2'; assert.equal(konto.einlass(k.link), '', 'neuer Zugangscode sperrt auch die Links'); tuer = 'code-1';
+    assert.equal((await fremd('link', { k: k.link.slice(0, -1) + (k.link.endsWith('A') ? 'B' : 'A') }))[0], 401); assert.equal((await fremd('link', { k: '../../etc' }))[0], 401);
+    const [, nur] = await handy('link', { k: k.link, nur: 1 }); assert.deepEqual(nur, { name: 'Resi', gleich: 0 }); assert.equal((await handy('ich'))[1].an, 0, 'nachsehen meldet nicht an');
+    assert.equal((await handy('link', { k: k.link }))[1].stand.geld, 7);
+    const kai = wer(); await kai('schnell', { stand: { name93: 'Kai' } }); const [, r] = await pc('freunde'), [, f] = await kai('freund', { tu: 'link', f: r.mit }); assert.deepEqual(f.fr[0].hb, { h: { 3: [2, ['zaun']] }, fam: ['oma'], m: '', hs: 0 }); assert.deepEqual(f.fr[0].zt, { 'sport|sued': 88.4 }); assert.equal(f.fr[0].sg, 2); assert.ok(!JSON.stringify(f).includes(k.link.slice(13)), 'Freunde sehen den Link nie');
+    const [, n] = await pc('schluessel', { neu: 1 }); assert.notEqual(n.link, k.link); assert.equal((await fremd('link', { k: k.link }))[0], 401, 'alter Link ist tot'); assert.equal((await handy('ich'))[1].an, 0, 'andere Geräte sind abgemeldet'); assert.equal((await pc('ich'))[1].an, 1);
+    assert.equal((await pc('mail', { mail: 'resi@example.org', pass: 'breze-am-steg' }))[0], 200); assert.equal((await pc('ich'))[1].stand.name93, 'Resi'); assert.equal((await handy('anmelden', { mail: 'resi@example.org', pass: 'breze-am-steg' }))[0], 200); assert.equal((await fremd('link', { k: n.link }))[0], 200, 'Link gilt nach dem Umzug weiter'); assert.equal((await kai('freunde'))[1].fr[0].name, 'Resi');
+    assert.equal((await pc('loeschen', { ja: 1 }))[0], 401, 'mit Passwort reicht ja nicht'); assert.equal((await kai('loeschen', {}))[0], 401); assert.equal((await kai('loeschen', { ja: 1 }))[0], 200);
+  } finally { server.close(); server.closeAllConnections(); fs.rmSync(ordner, { recursive: true, force: true }); }
+});

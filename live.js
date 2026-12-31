@@ -17,6 +17,7 @@ module.exports = function live({ drin, wer, ip = q => q.socket.remoteAddress }) 
   function runde(c, o) { const j = Date.now(), art = String(o.art || ''); if (!Object.hasOwn(ART, art)) return; let r = RU.get(art);
     if (o.a === 'an') { raus(c, art); if (r && r.ph === 'ziel') { RU.delete(art); r = null; } if (!r) RU.set(art, r = { art, opt: text(o.opt, 24), nr: ++nr, ph: 'warte', st: j + 30000, en: 0, L: new Map() }); if (art === 'rennen' && (r.ph === 'lauf' || r.st - j < 7500) || r.L.size >= 12) return sende(c, { r: { art, ph: 'voll' } }); if (!r.L.has(c.i)) r.L.set(c.i, { n: c.n, w: 0, da: 0 }); return teile(r, 1); }
     const p = r && r.L.get(c.i); if (!p) return;
+    if (o.a === 'halt' && r.ph === 'warte' && r.st - j > 9000) { r.st = Math.max(r.st, j + 300000); teile(r, 1); } // Freunde sind unterwegs: die Runde wartet bis zu fünf Minuten
     if (o.a === 'los' && r.ph === 'warte') { r.st = Math.min(r.st, j + (art === 'rennen' ? 8500 : 5000)); teile(r, 1); }
     if (o.a === 'aus') { r.L.delete(c.i); sende(c, { r: { art, nr: r.nr, ph: 'weg' } }); if (r.L.size) teile(r, 1); else ende(r); }
     if (o.a === 'w' && r.ph === 'lauf') { p.w = Number.isFinite(+o.w) ? Math.round(Math.max(-200, Math.min(99999, +o.w)) * 100) / 100 : 0; if (art === 'rennen' && o.da > 0 && !p.da) { p.da = Math.min((j - r.st) / 1000, zahl(o.da, 1, 9999)); r.en = Math.min(r.en, j + 45000); } }
@@ -25,13 +26,13 @@ module.exports = function live({ drin, wer, ip = q => q.socket.remoteAddress }) 
   function nachricht(c, o) {
     if (o.r && typeof o.r === 'object') return runde(c, o.r);
     if (o.p) { const p = o.p; if (!Array.isArray(p) || p.length > 40) return; c.p = p.slice(0, 40).map((v, i) => i === 0 ? text(v, 60) : i === 1 ? text(v, 60) : i === 2 ? text(v, 40) : zahl(v, -9999, 9999)); c.x = c.p[3] || 0; c.z = c.p[5] || 0; c.neu = 1; c.zp = Date.now(); return; }
-    if (o.h) { const n = text(o.h.n, 20), l = Math.max(0, Math.min(9, o.h.l | 0)), s = Math.max(0, Math.min(2, o.h.s | 0)), vor = c.sicht; c.n = n && n !== 'Badegast' ? n : 'Badegast ' + c.i % 100; c.l = l; c.m = Array.isArray(o.h.m) && text(o.h.m[0], 24) ? [text(o.h.m[0], 24), Math.max(0, Math.min(2, o.h.m[1] | 0))] : 0; c.sicht = s; for (const q of S.values()) if (q !== c) { if (sieht(q, c)) sende(q, { k: kopf(q, c) }); else if (vor !== s) sende(q, { w: c.i }); } return; }
+    if (o.h) { const n = text(o.h.n, 20), l = Math.max(0, Math.min(9, o.h.l | 0)), s = Math.max(0, Math.min(2, o.h.s | 0)), vor = c.sicht; c.n = n && n !== 'Badegast' ? n : 'Badegast ' + c.i % 100; c.l = l; c.m = Array.isArray(o.h.m) && text(o.h.m[0], 24) ? [text(o.h.m[0], 24), Math.max(0, Math.min(2, o.h.m[1] | 0))] : 0; c.sicht = s; for (const r of RU.values()) { const p = r.L.get(c.i); if (p && p.n !== c.n) { p.n = c.n; teile(r, 1); } } for (const q of S.values()) if (q !== c) { if (sieht(q, c)) sende(q, { k: kopf(q, c) }); else if (vor !== s) sende(q, { w: c.i }); } return; }
     if (o.g) { const z = S.get(o.g.zu | 0), n = Math.max(0, Math.min(9, o.g.n | 0)); for (const q of z ? [z] : S.values()) if (q !== c && sieht(q, c)) sende(q, { g: { i: c.i, n } }); return; }
     if (o.e) { const e = { a: text(o.e.a, 12), t: text(o.e.t, 40), z: zahl(o.e.z, -99, 9999) }; if (!/^(sprung|film|grill|schlange|koenig|perle|fang)$/.test(e.a) || Date.now() < c.ez) return; c.ez = Date.now() + 2500; for (const q of S.values()) if (q !== c && sieht(q, c)) sende(q, { e: { i: c.i, ...e } }); } }
   setInterval(() => { const j = Date.now(); let runde = (nachricht.r = (nachricht.r || 0) + 1); for (const a of S.values()) { const L = []; for (const c of S.values()) { if (c === a || !c.p || !sieht(a, c)) continue; const d = Math.hypot(c.x - a.x, c.z - a.z); if (c.neu ? d < NAH || runde % 12 === c.i % 12 : runde % 25 === c.i % 25) L.push([c.i, ...c.p]); } if (L.length) sende(a, { t: j, l: L }); } for (const c of S.values()) c.neu = 0; }, TAKT).unref();
   setInterval(() => { for (const c of S.values()) { if (c.tot) { weg(c); continue; } c.tot = 1; if (!c.s.destroyed) c.s.write(Buffer.from([137, 0])); } }, 25000).unref();
   // Nur der Besitzer kann das auslösen, siehe server.js
-  auf.raus = i => { const c = S.get(i); if (!c || c.chef) return null; sende(c, { raus: 1 }); setTimeout(() => weg(c), 300); return c.ip; };
+  auf.raus = i => { const c = S.get(i); if (!c || c.chef) return null; sende(c, { raus: 1 }); setTimeout(() => weg(c), 300); return { ip: c.ip, f: c.f }; };
   auf.alle = () => { for (const c of S.values()) if (!c.chef) { sende(c, { raus: 1 }); setTimeout(() => weg(c), 300); } };
   return auf;
   function auf(q, s) {
