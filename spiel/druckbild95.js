@@ -7,7 +7,11 @@ vec3 drInk(vec3 licht, vec3 farbe, vec3 selbst, float tiefe) {
   float st = uDr95.x * (1. - smoothstep(38., 150., tiefe) * .8); if (st < .02) return licht; const vec3 G = vec3(.3, .59, .11);
   vec3 ohne = max(licht - selbst, 0.); float f = max(dot(farbe, G), .015), l = dot(ohne, G) / f / uDr95.y;
   vec2 z = floor(gl_FragCoord.xy / uDr95.z); float n = drH(z) * .72 + drH(floor(z * .5) + 7.) * .28;
-  float t = smoothstep(.5, .13, l) * .86; float tinte = smoothstep(n - .04, n + .04, t * 1.02 - .02);
+  float t = smoothstep(.5, .13, l) * .86; 
+#ifdef KOPF95
+  t *= .22;
+#endif
+  float tinte = smoothstep(n - .04, n + .04, t * 1.02 - .02);
   vec3 satt = max(mix(vec3(dot(farbe, G)), farbe, 1.16), 0.); vec3 ton = ohne / max(dot(ohne, G), 1e-4) * f; vec3 flach = mix(satt, ton, .4) * uDr95.y * (.93 + .1 * smoothstep(.5, 1.2, l));
   vec3 druck = mix(flach, vec3(.017, .013, .014) * uDr95.y + satt * .035 * uDr95.y, tinte * .9);
   return mix(licht, druck + selbst, st); }

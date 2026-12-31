@@ -143,3 +143,18 @@ html body .kn94 button img{object-fit:contain!important}
 html body .blatt .kn94 button,html body #gr93 .kn94 button{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;overflow:visible!important}html body .blatt .kn94 button::after,html body #gr93 .kn94 button::after{display:none!important}html body .blatt .kn94 b,html body .blatt .kn94 small,html body #gr93 .kn94 b,html body #gr93 .kn94 small{color:var(--tinte)!important;text-shadow:none!important}
 /* Erster Job läuft: andere Meldungen rücken darunter */
 html body.job95 #ort{display:none!important}html body.job95 #meld#meld#meld#meld{top:196px!important}@media(max-width:900px){html body.job95 #meld#meld#meld#meld{top:232px!important}}
+/* Alle übrigen Tafeln und Knöpfe */
+html body #fum94 .bl,html body #gr93 .schau,html body #karte #kinfo,html body #konto93 .bl,html body #s93 form,html body #rmm94 .bl,html body #ysp93,html body #gr93 .vier .kn93 .zwei{border-radius:3px!important;box-shadow:none!important;background-color:var(--papier)!important;color:var(--tinte)!important}
+html body #konto93 .ka95,html body #konto93 .gfb,html body #konto93 .hk{border-radius:2px!important;background:#efebdf!important}
+html body #gr93 .los,html body #hm94 .w .los,html body #rmk94{border-radius:0!important;box-shadow:none!important;clip-path:var(--schnitt);background:var(--gelb)!important;color:var(--tinte)!important}
+html body #konto93 h2,html body #rmm94 h2,html body #fum94 h2,html body #gr93 .schau h2,html body #gr93 .zwei h2{color:var(--tinte)!important;font-size:clamp(34px,3.6vw,48px)!important;line-height:1!important;text-shadow:none!important}
+/* „Was machst du zuerst": ganze Seite aus Papier */
+html body #gr93 .wahl{background:var(--papier)!important;color:var(--tinte)!important}html body #gr93 .wahl h2,html body #gr93 .wahl h3{color:var(--tinte)!important;text-shadow:none!important}html body #gr93 .wahl p,html body #gr93 .wahl .fuss{color:var(--tinte)!important;text-shadow:none!important}
+html body #gr93 .wahl .kn94{grid-template-columns:repeat(5,1fr)!important;gap:14px 18px!important}html body #gr93 .wahl .kn94 button{grid-column:auto!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-end;overflow:visible!important;min-height:0}
+html body #gr93 .wahl .kn94 img{position:static!important;flex:1 1 0;min-height:0;width:100%!important;height:auto!important;z-index:0!important;object-position:50% 100%!important}html body #gr93 .wahl .kn94 span{position:static!important;text-align:center!important;width:100%}
+html body #gr93 .wahl .kn94 b{font:400 clamp(18px,1.7vw,26px)/1 var(--schild)!important}html body #gr93 .wahl .kn94 small,html body #gr93 .wahl .kn94 .mz{display:none!important}
+@media(max-width:640px){html body #gr93 .wahl .kn94{grid-template-columns:repeat(3,1fr)!important;grid-auto-rows:clamp(104px,15vh,140px)!important}}
+html body #konto93 .ta95{border-radius:0!important;background:none!important;border-bottom:3px solid var(--tinte)}html body #konto93 .ta95 button{border-radius:0!important}html body #konto93 .ta95 button.an{background:var(--gelb)!important;color:var(--tinte)!important}
+html body #gr93 .wahl .fuss,html body #gr93 .wahl .fuss::before{background:linear-gradient(rgba(251,250,245,0),var(--papier) 34%)!important}html body #gr93 .wahl .fuss .los{max-width:420px;margin:0 auto!important}
+html body #gr93 .wahl .kach *{color:#fff!important}
+@media(min-width:900px) and (min-height:521px){html body #start#start#start#start:not(.hoch) footer{left:auto!important;right:clamp(18px,2.6vw,44px)!important;width:27vw!important;bottom:10px!important;line-height:1.25!important}html body #start#start#start#start:not(.hoch) #startk{bottom:52px!important}}
