@@ -2,6 +2,12 @@
 
 ## 1. Januar 2027: Inseln
 
+- Hundert Bäume, Sträucher und Kräuter aus dem Süden wachsen auf den Inseln und lassen sich bestimmen
+- Neue Insel mit weißem Grandhotel: Dachpool, Dachrestaurant, Teesalon, geheime Bar, zwei Suiten und ein Säulentempel
+- Rund 130 begehbare Dachterrassen mit Außentreppe, neun verschiedene Arten
+- Jedes griechische Haus ist innen anders: Größe, Boden, Farben, Lampen, Möbel und Bewohner
+- Golfwagen sind fahrbar, die Autos auf den Inseln stehen wieder alle da
+- Schlauchboote und andere kleine Boote fahren ruhiger
 - 14 griechische Inseln mit Hügeln, Dörfern und Straßen. Über 500 Häuser und Kapellen zum Hineingehen, dazu Windmühlen, Strandclubs, Autos und viele Leute.
 - Inselgolf: neun Löcher auf neun Inseln, mit Clubhaus und Mitspielern.
 - 20 Hubschrauber in den Orten und auf den Inseln, alle fliegbar.
