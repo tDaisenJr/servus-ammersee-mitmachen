@@ -46,6 +46,7 @@ const SPRUECH = { _: ['Servus!', 'Griaß di!', 'Schee is’ heut am See.', 'Hast
 /* ---------- Aufbau ---------- */
 async function bauen() {
   const los = $('los'), bar = $('lade').firstElementChild, S2 = [['Der See läuft voll …', () => { baueGelaende(); }], ['Wiesen werden gemäht …', () => { gelaendeNetz(); wasser(); himmel(); }], ['Straßen werden geteert …', strassen], ['Häuser werden gestrichen …', () => { orte(); stege(); }], ['Schilder werden aufgestellt …', ausstattung], ['Figuren wachen auf …', figuren], ['Bäume wachsen …', natur], ['Licht an …', () => { zeichneKarte(); hud(); platz(); tageszeit(0); grasUpdate(me.x, me.z); baumSicht(me); weltTeilen(); weltFern(); ren.compile(scene, cam); }]];
+  /* erst wenn alle Dateien da sind, sonst fehlen auf langsamen Leitungen Teile der Welt */ if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r, { once: true }));
   try { await Promise.race([document.fonts?.load('700 40px "Gabarito"'), new Promise(r => setTimeout(r, 1500))]); } catch { }
   /* Jeder Bauschritt würfelt mit festem Anfang: bei allen steht dieselbe Welt, bei jedem Laden */
   const echt = Math.random, fest = n => () => { n = n + 0x6D2B79F5 | 0; let t = Math.imul(n ^ n >>> 15, 1 | n); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };

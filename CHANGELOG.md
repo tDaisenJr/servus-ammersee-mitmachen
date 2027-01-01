@@ -2,6 +2,8 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- 14 islands in the lake, each with beach, jetty, boats, a taverna to enter and its own activity
+- World building now waits until every file has arrived, so nothing is missing on slow connections
 - Eleven new yachts, all original designs, the largest with six decks. All have crew, guests and rooms
 - Floating beach decks behind the big yachts: jetski bays, net pool, lounges, slide tower, trampoline
 - 30 jetski models with a collection
