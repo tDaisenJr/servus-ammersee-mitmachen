@@ -18,7 +18,7 @@ function lodLauf93() {
   if (LOD93.b) { const t = performance.now(); let r; do r = LOD93.b.next(); while (!r.done && performance.now() - t < 1.6); if (r.done) LOD93.b = null; }
   if (++LOD93.n % 6) return; const zo = Math.tan(cam.fov * Math.PI / 360) / .554;
   for (let i = LOD93.M.length - 1; i >= 0; i--) { const m = LOD93.M[i], g = m.geometry; if (!g?.index || !m.parent) { if (!m.parent) { LOD93.M.splice(i, 1); LOD93.da.delete(m); } continue; } if (!m.visible) continue;
-    const d = (LV93.copy(g.boundingSphere.center).applyMatrix4(m.matrixWorld).distanceTo(cam.position) - g.boundingSphere.radius * m.matrixWorld.getMaxScaleOnAxis()) * zo, a = g.st93 || 0, q = [1, .85, .72, .6][stufe], s = d > 950 * q - (a > 1 ? 60 : 0) ? 2 : d > 400 * q - (a ? 40 : 0) ? 1 : 0; if (s === a) continue;
+    const d = (LV93.copy(g.boundingSphere.center).applyMatrix4(m.matrixWorld).distanceTo(cam.position) - g.boundingSphere.radius * m.matrixWorld.getMaxScaleOnAxis()) * zo, a = g.st93 || 0, q = [1, .85, .72, .6][stufe], s = d > 760 * q - (a > 1 ? 60 : 0) ? 2 : d > 290 * q - (a ? 30 : 0) ? 1 : 0; if (s === a) continue;
     if (!g.lod93) { if (!LOD93.b) LOD93.b = lodBau93(m); continue; } g.st93 = s; g.setIndex(g.lod93[s]); }
 }
 /* Hinweise wie „Neu“ oder „Tipp“ warten, bis man in Ruhe dasteht, und kommen einzeln */

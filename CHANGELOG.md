@@ -2,6 +2,9 @@
 
 ## 1. Januar 2027: Inseln
 
+- Ruhige Handschrift: helles Holz, Leinen, Stein und Papierlaternen auf Yachten, kleinen Booten, in Räumen und vor den Türen
+- Leere Yachtdecks haben jetzt Teematten, Steingärten, Tagesbetten und Wasserspiegel
+- Alle Türen auf den griechischen Inseln sind frei, weit Entferntes wird früher vereinfacht gezeichnet
 - Sieben weitere Inselhotels, jedes mit eigener Fassade, Dachterrasse, Halle, besonderem Raum und Suite
 - Schilder in Räumen reagieren sofort beim Drücken, jede Sache im Raum hat ein Schild
 - Die roten Ringe an den Türen liegen ganz auf dem Boden, die schwebenden Pfeile sind weg
