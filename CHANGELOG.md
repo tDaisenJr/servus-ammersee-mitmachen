@@ -2,6 +2,7 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- The 14 islands are twice as large: hills, Greek villages with more than 500 houses to enter, paved streets, chapels, windmills, beach clubs, cars to drive and many more people
 - Nine golf islands: play a full round with driver, iron, wedge and putter, meet other players, visit the clubhouses
 - Hats from the summer pass are only worn if you choose them
 - 20 helicopter models with glass cockpits, parked in every village and on every island, all free to fly
