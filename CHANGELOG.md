@@ -2,6 +2,9 @@
 
 ## 1. Januar 2027: Inseln
 
+- Sieben weitere Inselhotels, jedes mit eigener Fassade, Dachterrasse, Halle, besonderem Raum und Suite
+- Schilder in Räumen reagieren sofort beim Drücken, jede Sache im Raum hat ein Schild
+- Die roten Ringe an den Türen liegen ganz auf dem Boden, die schwebenden Pfeile sind weg
 - Hundert Bäume, Sträucher und Kräuter aus dem Süden wachsen auf den Inseln und lassen sich bestimmen
 - Neue Insel mit weißem Grandhotel: Dachpool, Dachrestaurant, Teesalon, geheime Bar, zwei Suiten und ein Säulentempel
 - Rund 130 begehbare Dachterrassen mit Außentreppe, neun verschiedene Arten

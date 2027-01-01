@@ -1,0 +1,14 @@
+/* Schilder im Raum reagieren sofort: beim Drücken statt beim Loslassen, direkt statt über Umwege, und jedes Ding im Raum hat sein Schild von Anfang an */
+const KN99 = { t: 0 };
+/* Eine Sache im Raum direkt auslösen, die Figur dreht sich hin */
+function knTu99(a) { if (P7.w || offen()) return; me.h = Math.atan2(O7.X + a.u - me.x, O7.Z + a.v - me.z); me.gruss = .4; let m; try { m = a.f(); } catch (e) { console.error('Raum', e); } if (m) meld(m, 1); const k = P7.an?.id98; if (!a.h && k) { sp.sn98 = sp.sn98 || []; if (!sp.sn98.includes(k)) { sp.sn98.push(k); taler(3); sichern(); } } SN98.pause = performance.now() + 500; }
+function knListe99() { return SN98.A.filter((a, i, L) => a.t && L.findIndex(b => b.t === a.t) === i).map(a => ({ t: a.t, a: 'tun', p: [O7.X + a.u, O7.Z + a.v, O7.y + .02], P: [], f: () => knTu99(a), kn99: 1 })); }
+const knAn99 = () => !!(P7.an?.sn98 && P7.s?.sn98 && SN98.A?.length);
+/* Nach dem gründlichen Absuchen: eigene Einträge ersetzen die gefundenen gleichen Namens, Fehlendes kommt dazu */
+{ const af = agFertig93; agFertig93 = function () { af(); if (!knAn99()) return; const A = AG93, M = new Map(knListe99().map(g => [g.t, g])); A.L = A.L.filter(g => !M.has(g.t)); A.L.push(...M.values()); agBild93(); agPunkte93(); }; }
+/* Sofort beim Eintreten, ohne auf das Absuchen zu warten */
+{ const kl = kulisseLauf; let raum = null; kulisseLauf = function (dt) { kl(dt); const r = knAn99() ? P7.s : null; if (r !== raum) { raum = r; KN99.neu = r ? 1 : 0; } if (KN99.neu && AG93.o && !P7.w) { KN99.neu = 0; if (!AG93.L.some(g => g.kn99)) { AG93.L = [...AG93.L.filter(g => !SN98.A.some(a => a.t === g.t)), ...knListe99(), { t: 'Hinausgehen', a: 'tuer', p: [O7.X, O7.Z - 1, O7.y + .02], P: [], f: () => tuerRaus() }]; agBild93(); agPunkte93(); } } }; }
+/* Drücken zählt sofort. Die Schilder wandern mit dem Bild, ein Klick beim Loslassen ging darum oft daneben */
+{ const lb = liBau93; liBau93 = function () { lb(); for (const e of LI93.E) { const c = e.b.onclick; if (!c || e.b.kn99) continue; e.b.kn99 = 1; const los = ev => { const t = performance.now(); ev.stopPropagation?.(); ev.preventDefault?.(); if (t - KN99.t < 350) return; KN99.t = t; c(ev); }; e.b.onpointerdown = los; e.b.onclick = los; } }; }
+/* Maus dreht gerade die Sicht: ein Klick nimmt das Schild, das der Bildmitte am nächsten ist */
+document.addEventListener('mousedown', ev => { if (ev.button || !document.pointerLockElement || !P7.an || P7.w || offen() || !lauf) return; const X = innerWidth / 2, Y = innerHeight / 2; let b = null, m = Math.min(innerWidth, innerHeight) * .34; for (const e of LI93.E) { if (e.b.hidden) continue; const r = e.b.getBoundingClientRect(), d = Math.hypot(Math.max(0, Math.abs(X - r.left - r.width / 2) - r.width / 2), Y - r.top - r.height / 2); if (d < m) { m = d; b = e; } } if (b) b.b.onpointerdown?.(ev); });
