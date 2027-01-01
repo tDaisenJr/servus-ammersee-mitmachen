@@ -1,28 +1,22 @@
 # Was ist neu?
 
+## 1. Januar 2027: Inseln
+
+- 14 griechische Inseln mit Hügeln, Dörfern und Straßen. Über 500 Häuser und Kapellen zum Hineingehen, dazu Windmühlen, Strandclubs, Autos und viele Leute.
+- Inselgolf: neun Löcher auf neun Inseln, mit Clubhaus und Mitspielern.
+- 20 Hubschrauber in den Orten und auf den Inseln, alle fliegbar.
+- 30 Jetskis mit Tricks, Verleih und Slalom.
+- Elf neue Yachten, die größte mit sechs Decks. Hinter den großen Yachten schwimmen Badedecks.
+- Sommerpass: ein Heft für alle Sammlungen, mit Hüten, Sonnenbrille und eigener Insel.
+- Schneller: Weit Entferntes wird einfacher gezeichnet.
+- 60 Scheunen stehen offen. In jeder ist ein Hufeisen versteckt.
+- Knopf „Zocken“: Säulen hinter dem Segelclub führen direkt zu Boot, Golf, Tauchen, Fallschirm und mehr.
+- Sieben versunkene griechische Städte mit Tempeln und Feuerschalen.
+- Wer feststeckt, rutscht von selbst an die nächste freie Stelle.
+- Alle sehen dieselben Häuser. Die Körnung bleibt auf Logos und Knöpfen, die Welt ist klar.
+
 ## 31. Dezember 2026: Gegeneinander um den See
 
-- The 14 islands are twice as large: hills, Greek villages with more than 500 houses to enter, paved streets, chapels, windmills, beach clubs, cars to drive and many more people
-- Nine golf islands: play a full round with driver, iron, wedge and putter, meet other players, visit the clubhouses
-- Hats from the summer pass are only worn if you choose them
-- 20 helicopter models with glass cockpits, parked in every village and on every island, all free to fly
-- Summer pass: every collection in one book, with hats to wear and an island of your own as rewards
-- Faster: far away boats, huts and tiny parts are drawn with less detail
-- Stamp posts no longer stand in hedges or parking spaces
-- 14 islands in the lake, each with beach, jetty, boats, a taverna to enter and its own activity
-- World building now waits until every file has arrived, so nothing is missing on slow connections
-- Eleven new yachts, all original designs, the largest with six decks. All have crew, guests and rooms
-- Floating beach decks behind the big yachts: jetski bays, net pool, lounges, slide tower, trampoline
-- 30 jetski models with a collection
-- Jetskis: seven kinds, rental jetties around the lake, some at every yacht, hops, spins and flips, a slalom with medals
-- Nobody gets stuck any more: whoever is trapped slides to the next free spot, vehicles go back to road or water
-- Every player now sees exactly the same houses
-- 60 village barns are open: hay, goats, tractor, band, juice press, carving, dancing. One hidden horseshoe in each
-- World shading is clean now, print grain stays on logos and buttons
-- New „Zocken“ button: lands at the sailing club, eleven coloured columns start boat, diving, parachute, car, race and more
-- Under water: seven sunken Greek cities, temples, wrecks and fire bowls to light
-- Drawn key panel, toggle with L
-- Barns, workshops and farmhouses can be entered, parked bikes can be ridden
 - Zwei Tasten statt einer: F steigt ein und aus, E redet und benutzt. Reden geht jetzt auch aus dem stehenden Auto.
 - Neu: Fast jedes Haus hat einen eigenen Garten, die meisten mit begehbarem Wintergarten.
 - Neu: Selbstversorgerhof. Säen, gießen, ernten, Tiere versorgen und Vorräte verkaufen.

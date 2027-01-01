@@ -71,8 +71,8 @@ if __name__=='__main__':
         
         if nur and n not in nur: continue
         KA=np.array(k,float);F=norm(np.array(z,float)-KA);R=norm(np.cross(F,[0,1,0]));U=np.cross(R,F);L=norm(-.42*R+.66*U-.62*F);M,S,N,B=male2(o,g,g,KA,F,R,U,fo,L);np.savez('/tmp/d.npz',M=M.astype(np.int8),S=S,N=N,B=B)
-        im=drucke('/tmp/d.npz',f'/home/claude/druck/d_{n}.png',F1,g*3//4,2 if n=='yacht' else 0);bb=im.getbbox();print(n,bb);
-        if bb: im=im.crop(bb);im.save(f'/home/claude/druck/d_{n}.png')
+        im=drucke('/tmp/d.npz',f'd_{n}.png',F1,g*3//4,2 if n=='yacht' else 0);bb=im.getbbox();print(n,bb);
+        if bb: im=im.crop(bb);im.save(f'd_{n}.png')
         I.append(im)
     s=300;T=Image.new('RGBA',(s*5,s*-(-len(I)//5)),'#fbfaf5')
     for i,m in enumerate(I): m=m.copy();m.thumbnail((s-20,s-20));T.alpha_composite(m,(i%5*s+10,i//5*s+10))

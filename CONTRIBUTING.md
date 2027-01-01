@@ -10,6 +10,8 @@
 
 Jetzt http://localhost:3000 öffnen.
 
+Fertige Vorlagen stehen im [Baukasten](docs/BAUKASTEN.md).
+
 ## Etwas ändern
 
 1. Datei in `spiel/` ändern und Seite neu laden.
@@ -30,6 +32,11 @@ Jetzt http://localhost:3000 öffnen.
 | Leute | `npcleben93.js`, `gespraeche.js` |
 | Unterwasser | `uwwelt91.js`, `uwtiere91.js` |
 | Fußball und Golf | `plaetze93.js`, `golf.js` |
+| Griechische Inseln | `insel99.js`, `griech99.js` |
+| Golfinseln | `golfinsel99.js` |
+| Hubschrauber | `helimod99.js`, `heli99.js` |
+| Jetskis | `jetski99.js` |
+| Sommerpass | `pass99.js` |
 | Gaudi Card und Konto | `konto93.js`, dazu `konto.js` im Hauptordner |
 
 ## Bitte beachten

@@ -4,8 +4,11 @@
 |---|---|
 | **0** Pakete | nur Three.js, und das liegt schon dabei |
 | **0** Bauschritte | Datei speichern, Seite neu laden, fertig |
-| **164** Skripte | jedes für ein Thema: Boote, Wetter, Hotel, Haie |
-| **13** Yachten | begehbar und fahrbar |
+| **241** Skripte | jedes für ein Thema: Boote, Wetter, Hotel, Haie |
+| **35** Yachten | begehbar und fahrbar |
+| **23** Inseln | 14 mit griechischem Dorf, 9 zum Golfen |
+| **500** Inselhäuser | jedes begehbar |
+| **20** Hubschrauber | aus einer Liste gebaut |
 | **177** Tierarten | unter Wasser, mit eigenem Verhalten |
 | **24** Zimmer | im eigenen Haus |
 
@@ -28,6 +31,22 @@ flowchart TB
 ```
 
 Zum Aufklappen antippen:
+
+<details>
+<summary><b>Warum 500 Häuser das Handy nicht umwerfen</b></summary>
+<br>
+
+Jedes Dorf gibt es zweimal. Aus der Ferne stehen dort einfache weiße Kästen, rund 3.000 Dreiecke. Kommt man näher, baut das Spiel dieselben Häuser mit Fensterläden, Blüten und Blumentöpfen, rund 270.000 Dreiecke, verteilt auf viele Bilder. Fährt man weg, räumt es wieder auf. Beide Fassungen folgen demselben Plan mit denselben Zufallszahlen, darum passt alles genau übereinander. Siehe `grBau99` in `spiel/griech99.js`.
+
+</details>
+
+<details>
+<summary><b>Wie ein Golfball fliegt</b></summary>
+<br>
+
+Der Ball rechnet 125 Mal pro Sekunde: Schwerkraft, Wind, Aufprall, Hang. Wie er springt und rollt, hängt vom Boden ab. Sand schluckt fast alles, auf dem Grün rollt er lange und folgt der Neigung. Siehe `goBall99` in `spiel/golfinsel99.js`.
+
+</details>
 
 <details>
 <summary><b>Kein einziges fertiges 3D-Modell für Häuser, Leute und Boote aus dem Netz</b></summary>
@@ -124,4 +143,4 @@ Ein echtes Auto wäre am Handy kaum zu lenken. Deshalb hilft das Spiel leise mit
 
 </details>
 
-[Zurück zur Startseite](../README.md)
+[Zum Baukasten](BAUKASTEN.md) | [Zurück zur Startseite](../README.md)
