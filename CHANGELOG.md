@@ -2,6 +2,7 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- 20 helicopter models with glass cockpits, parked in every village and on every island, all free to fly
 - Summer pass: every collection in one book, with hats to wear and an island of your own as rewards
 - Faster: far away boats, huts and tiny parts are drawn with less detail
 - Stamp posts no longer stand in hedges or parking spaces
