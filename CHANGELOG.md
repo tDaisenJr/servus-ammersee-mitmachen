@@ -2,6 +2,9 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Summer pass: every collection in one book, with hats to wear and an island of your own as rewards
+- Faster: far away boats, huts and tiny parts are drawn with less detail
+- Stamp posts no longer stand in hedges or parking spaces
 - 14 islands in the lake, each with beach, jetty, boats, a taverna to enter and its own activity
 - World building now waits until every file has arrived, so nothing is missing on slow connections
 - Eleven new yachts, all original designs, the largest with six decks. All have crew, guests and rooms
