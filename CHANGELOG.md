@@ -2,6 +2,9 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Eleven new yachts, all original designs, the largest with six decks. All have crew, guests and rooms
+- Floating beach decks behind the big yachts: jetski bays, net pool, lounges, slide tower, trampoline
+- 30 jetski models with a collection
 - Jetskis: seven kinds, rental jetties around the lake, some at every yacht, hops, spins and flips, a slalom with medals
 - Nobody gets stuck any more: whoever is trapped slides to the next free spot, vehicles go back to road or water
 - Every player now sees exactly the same houses
