@@ -2,6 +2,9 @@
 
 ## 1. Januar 2027: Inseln
 
+- Treppen in allen acht Inselhotels sind begehbar und führen auf eine Galerie.
+- Wichtige Hinweise wie Lift oder Treppe erscheinen kurz groß und gelb.
+- Hubschrauber von Feuerwehr und Polizei, Löschautos, Streifenwagen, Tankwagen, Schlepper, Rasentraktor und Golfwagen sind neu gebaut.
 - Ruhige Handschrift: helles Holz, Leinen, Stein und Papierlaternen auf Yachten, kleinen Booten, in Räumen und vor den Türen
 - Leere Yachtdecks haben jetzt Teematten, Steingärten, Tagesbetten und Wasserspiegel
 - Alle Türen auf den griechischen Inseln sind frei, weit Entferntes wird früher vereinfacht gezeichnet

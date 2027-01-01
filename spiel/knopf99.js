@@ -2,7 +2,7 @@
 const KN99 = { t: 0 };
 /* Eine Sache im Raum direkt auslösen, die Figur dreht sich hin */
 function knTu99(a) { if (P7.w || offen()) return; me.h = Math.atan2(O7.X + a.u - me.x, O7.Z + a.v - me.z); me.gruss = .4; let m; try { m = a.f(); } catch (e) { console.error('Raum', e); } if (m) meld(m, 1); const k = P7.an?.id98; if (!a.h && k) { sp.sn98 = sp.sn98 || []; if (!sp.sn98.includes(k)) { sp.sn98.push(k); taler(3); sichern(); } } SN98.pause = performance.now() + 500; }
-function knListe99() { return SN98.A.filter((a, i, L) => a.t && L.findIndex(b => b.t === a.t) === i).map(a => ({ t: a.t, a: 'tun', p: [O7.X + a.u, O7.Z + a.v, O7.y + .02], P: [], f: () => knTu99(a), kn99: 1 })); }
+function knListe99() { return SN98.A.filter((a, i, L) => a.t && L.findIndex(b => b.t === a.t) === i).map(a => ({ t: a.t, a: 'tun', p: [O7.X + a.u, O7.Z + a.v, O7.y + .02 + (a.y || 0)], P: [], f: () => knTu99(a), kn99: 1 })); }
 const knAn99 = () => !!(P7.an?.sn98 && P7.s?.sn98 && SN98.A?.length);
 /* Nach dem gründlichen Absuchen: eigene Einträge ersetzen die gefundenen gleichen Namens, Fehlendes kommt dazu */
 { const af = agFertig93; agFertig93 = function () { af(); if (!knAn99()) return; const A = AG93, M = new Map(knListe99().map(g => [g.t, g])); A.L = A.L.filter(g => !M.has(g.t)); A.L.push(...M.values()); agBild93(); agPunkte93(); }; }
