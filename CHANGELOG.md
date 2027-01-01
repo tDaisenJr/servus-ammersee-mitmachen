@@ -2,6 +2,8 @@
 
 ## 31. Dezember 2026: Gegeneinander um den See
 
+- Nine golf islands: play a full round with driver, iron, wedge and putter, meet other players, visit the clubhouses
+- Hats from the summer pass are only worn if you choose them
 - 20 helicopter models with glass cockpits, parked in every village and on every island, all free to fly
 - Summer pass: every collection in one book, with hats to wear and an island of your own as rewards
 - Faster: far away boats, huts and tiny parts are drawn with less detail
