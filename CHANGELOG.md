@@ -2,6 +2,11 @@
 
 ## 1. Januar 2027: Inseln
 
+- Freunde gezielt zum Rennen einladen, mehrere Rennen gleichzeitig. Wer kurz kein Netz hat, bleibt dabei.
+- Die Autos der anderen fahren ohne sichtbaren Verzug.
+- Der Server lehnt unmögliche Zeiten und erfundene Gaudipunkte ab. Passwörter sind stärker geschützt.
+- 42 Häuser auf den griechischen Inseln: kaufen, abzahlen, einrichten, vermieten, verkaufen.
+- Auf jeder griechischen Insel ein eigenes Original, dazu Tavli, Musik und Tanz. Vor vielen Läden am Festland stehen neue Nachbarn.
 - Treppen in allen acht Inselhotels sind begehbar und führen auf eine Galerie.
 - Wichtige Hinweise wie Lift oder Treppe erscheinen kurz groß und gelb.
 - Hubschrauber von Feuerwehr und Polizei, Löschautos, Streifenwagen, Tankwagen, Schlepper, Rasentraktor und Golfwagen sind neu gebaut.

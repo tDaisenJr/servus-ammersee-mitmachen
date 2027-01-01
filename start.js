@@ -9,6 +9,9 @@ fs.mkdirSync(DATEN, { recursive: true });
 if (!fs.existsSync(SCHLUESSEL)) fs.writeFileSync(SCHLUESSEL, krypto.randomBytes(32).toString('hex'), { mode: 0o600 });
 const konto = require('./konto')({ ordner: path.join(DATEN, 'konten'), geheim: fs.readFileSync(SCHLUESSEL, 'utf8') });
 
+const live = require('./live')({ drin: () => true, wer: konto.live });
+konto.freunde.beiWechsel(live.freunde);
+
 http.createServer((frage, antwort) => {
   let p;
   try { p = decodeURIComponent(frage.url.split('?')[0]); } catch { antwort.writeHead(400).end(); return; }
@@ -19,4 +22,4 @@ http.createServer((frage, antwort) => {
     if (fehler) { antwort.writeHead(404).end('Nicht gefunden'); return; }
     antwort.writeHead(200, { 'content-type': MIME[path.extname(datei).slice(1)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(inhalt);
   });
-}).on('upgrade', require('./live')({ drin: () => true, wer: konto.live })).listen(PORT, () => console.log(`\n  Servus Ammersee läuft: http://localhost:${PORT}\n  Datei in spiel/ ändern, speichern, Seite neu laden. Fertig.\n`));
+}).on('upgrade', live).listen(PORT, () => console.log(`\n  Servus Ammersee läuft: http://localhost:${PORT}\n  Datei in spiel/ ändern, speichern, Seite neu laden. Fertig.\n`));

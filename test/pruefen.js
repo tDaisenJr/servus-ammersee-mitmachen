@@ -78,3 +78,17 @@ test('Persönlicher Link: anlegen, zurückkommen, erneuern, Mail nachtragen', as
     assert.equal((await pc('loeschen', { ja: 1 }))[0], 401, 'mit Passwort reicht ja nicht'); assert.equal((await kai('loeschen', {}))[0], 401); assert.equal((await kai('loeschen', { ja: 1 }))[0], 200);
   } finally { server.close(); server.closeAllConnections(); fs.rmSync(ordner, { recursive: true, force: true }); }
 });
+
+/* ---------- Zusammen fahren: einladen, kurz ohne Netz, keine erfundenen Zeiten und kein erfundenes Geld ---------- */
+test('Live: Einladung, Funkloch, Schummeln', async () => {
+  const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'live-')), konto = require('../konto')({ ordner, geheim: 'nur-fuer-den-test' }), live = require('../live')({ drin: () => true, wer: konto.live }); konto.freunde.beiWechsel(live.freunde);
+  const server = http.createServer((q, r) => { konto(q, r, q.url); }).on('upgrade', live).listen(0, '127.0.0.1'); await new Promise(ok => server.once('listening', ok)); const ort = `127.0.0.1:${server.address().port}`, warte = ms => new Promise(ok => setTimeout(ok, ms)), offen = [];
+  const neu = async name => { const p = { L: [], keks: '' }; p.ruf = async (was, daten) => { const r = await fetch(`http://${ort}/konto/${was}`, { method: daten ? 'POST' : 'GET', headers: { 'content-type': 'application/json', cookie: p.keks }, body: daten && JSON.stringify(daten) }), c = r.headers.get('set-cookie'); if (c) p.keks = c.split(';')[0]; return r.json(); }; p.auf = () => new Promise((ok, nein) => { const w = p.w = new WebSocket(`ws://${ort}/live${p.tk ? '?w=' + p.tk : ''}`, { headers: { cookie: p.keks, origin: `http://${ort}` } }); offen.push(w); w.onerror = nein; w.onmessage = e => { const o = JSON.parse(e.data); p.L.push(o); if (o.ich) { p.i = o.ich; p.tk = o.tk; ok(); } }; }); p.sag = o => p.w.send(JSON.stringify(o)); await p.ruf('schnell', { stand: { name93: name, geld: 100 } }); await p.auf(); p.sag({ h: { n: name, l: 0, s: 0 } }); return p; };
+  try {
+    const resi = await neu('Resi'), kai = await neu('Kai'), eva = await neu('Eva'), link = (await resi.ruf('freunde')).mit; await kai.ruf('freund', { tu: 'link', f: link }); const k = (await kai.ruf('freunde')).ich; await warte(80); for (const p of [resi, kai, eva]) p.L.length = 0;
+    resi.sag({ r: { a: 'an', art: 'rennen', opt: 'sport|sued', mit: [k] } }); await warte(100); const e = kai.L.find(o => o.ein)?.ein; assert.equal(e?.n, 'Resi', 'Kai ist eingeladen'); assert.ok(!eva.L.some(o => o.ein || o.r), 'Eva sieht nichts davon');
+    kai.sag({ r: { a: 'an', art: 'rennen', nr: e.nr } }); await warte(100); const stand = () => resi.L.filter(o => o.r).at(-1).r; assert.equal(stand().L.length, 2); const i = kai.i; kai.w.close(); await warte(150); assert.equal(stand().L.find(p => p[1] === 'Kai')[4], 1, 'Kais Platz bleibt frei'); await kai.auf(); await warte(100); assert.equal(kai.i, i, 'gleiche Nummer nach dem Funkloch'); assert.equal(stand().L.find(p => p[1] === 'Kai')[4], 0);
+    kai.sag({ r: { a: 'los', art: 'rennen' } }); await warte(9200); kai.sag({ r: { a: 'w', art: 'rennen', w: 2277, da: 2 } }); await warte(100); assert.ok(kai.L.some(o => o.r?.ph === 'falsch'), 'erfundene Zeit zählt nicht');
+    const s = await resi.ruf('stand', { rev: 1, stand: { name93: 'Resi', geld: 9e8 } }); assert.ok(s.geld < 60000, 'erfundenes Geld zählt nicht');
+  } finally { for (const w of offen) w.close(); server.close(); server.closeAllConnections(); setTimeout(() => process.exit(), 500).unref(); }
+});

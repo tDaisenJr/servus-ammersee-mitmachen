@@ -1,6 +1,7 @@
 // Freunde: Einladungslink, Anfragen, wer gerade am See ist und was er macht. Andere sehen nur Spielname, Figur, Haus und Ort im Spiel, nie die Mail.
 const K = require('crypto');
 module.exports = function freunde({ alle, lies, schreib }) {
+  let sag9 = null; const sag = (...L) => { if (sag9) for (const f of L) sag9(f.id, f.fr); };
   const N = new Map(), DA = new Map(), POST = new Map(), WEG = 15000, HOECHST = 100, GRUSS = 8; // N: Kennung -> { id, Profil }, DA: Kennung -> letzter Ort
   const text = (t, n) => String(t ?? '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069<>]/g, '').trim().slice(0, n), zahl = (v, a, b) => Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : 0, ganz = (v, a, b) => Math.round(zahl(v, a, b)), feld = (a, n) => Array.isArray(a) ? a.slice(0, n) : [];
   // So sieht das Haus von außen aus: Farbe, was die Helfer gebaut haben, wer dort wohnt, was auf der Fahne steht
@@ -13,7 +14,7 @@ module.exports = function freunde({ alle, lies, schreib }) {
   for (const id of alle()) { const k = lies(id); if (k && k.f) fest(id, k); }
   setInterval(() => { const j = Date.now(); for (const [f, d] of DA) if (d.t < j - 6e4) DA.delete(f); for (const [f, L] of POST) if (!L.length || L.at(-1).t < j - 864e5) POST.delete(f); }, 60000).unref();
   const laden = f => { const n = N.get(f), k = n && lies(n.id); return k && k.f && k.f.id === f ? { id: n.id, k } : null; };
-  const verbinde = (A, B) => { if (A.k.f.fr.length >= HOECHST || B.k.f.fr.length >= HOECHST) return false; for (const [x, y] of [[A, B], [B, A]]) { if (!x.k.f.fr.includes(y.k.f.id)) x.k.f.fr.push(y.k.f.id); x.k.f.an = x.k.f.an.filter(q => q !== y.k.f.id); schreib(x.id, x.k); } return true; };
+  const verbinde = (A, B) => { if (A.k.f.fr.length >= HOECHST || B.k.f.fr.length >= HOECHST) return false; for (const [x, y] of [[A, B], [B, A]]) { if (!x.k.f.fr.includes(y.k.f.id)) x.k.f.fr.push(y.k.f.id); x.k.f.an = x.k.f.an.filter(q => q !== y.k.f.id); schreib(x.id, x.k); } sag(A.k.f, B.k.f); return true; };
   const poste = (f, m) => { const L = POST.get(f) || []; if (L.length < 20) L.push({ ...m, t: Date.now() }); POST.set(f, L); };
   const ort = d => ({ x: d.x, z: d.z, y: d.y, h: d.h, m: d.m, was: d.was, ort: d.ort, drin: d.drin });
   const bild = (k, holen) => { const j = Date.now(), I = k.f, da = f => { const d = DA.get(f); return d && d.t > j - WEG ? d : null; }, kurz = f => { const n = N.get(f); return n ? { f, name: n.name, look: n.look } : null; };
@@ -21,7 +22,7 @@ module.exports = function freunde({ alle, lies, schreib }) {
     const leute = []; for (const [f, d] of DA) if (f !== I.id && !I.fr.includes(f) && d.t > j - WEG && !d.aus && !d.nurfr && N.has(f) && leute.length < 40) leute.push({ ...kurz(f), ...ort(d) });
     const post = holen && POST.get(I.id) || []; if (holen) POST.delete(I.id); return { ich: I.id, mit: I.mit, fr, an: I.an.map(kurz).filter(Boolean), leute, post }; };
   return {
-    neu: fest, konto: f => N.get(f)?.id || '', merke: (id, k) => { if (k.f) N.set(k.f.id, { id, ...profil(k.stand) }); }, weg: k => { if (k.f) { N.delete(k.f.id); DA.delete(k.f.id); POST.delete(k.f.id); } },
+    beiWechsel: fn => { sag9 = fn; }, neu: fest, konto: f => N.get(f)?.id || '', merke: (id, k) => { if (k.f) N.set(k.f.id, { id, ...profil(k.stand) }); }, weg: k => { if (k.f) { N.delete(k.f.id); DA.delete(k.f.id); POST.delete(k.f.id); } },
     async ruf(was, w, hol, viel) { // w: { id, k }
       if (!w.k.f) { fest(w.id, w.k); schreib(w.id, w.k); }
       const I = w.k.f;
@@ -38,7 +39,7 @@ module.exports = function freunde({ alle, lies, schreib }) {
         if (o.tu === 'anfrage') { if (A.k.f.fr.includes(fb)) return [200, bild(A.k)]; if (A.k.f.an.includes(fb)) { if (!verbinde(A, B)) return [409, { fehler: 'Die Freundesliste ist voll.' }]; poste(fb, { a: 'neu', name: profil(A.k.stand).name }); } else if (!B.k.f.an.includes(A.k.f.id)) { if (B.k.f.an.length >= 50) return [409, { fehler: 'Dort warten schon zu viele Anfragen.' }]; B.k.f.an.push(A.k.f.id); schreib(B.id, B.k); poste(fb, { a: 'anfrage', name: profil(A.k.stand).name }); } return [200, bild(A.k)]; }
         if (o.tu === 'ja') { if (!A.k.f.an.includes(fb)) return [404, { fehler: 'Diese Anfrage gibt es nicht mehr.' }]; if (!verbinde(A, B)) return [409, { fehler: 'Die Freundesliste ist voll.' }]; poste(fb, { a: 'neu', name: profil(A.k.stand).name }); return [200, bild(A.k)]; }
         if (o.tu === 'nein') { A.k.f.an = A.k.f.an.filter(q => q !== fb); schreib(A.id, A.k); return [200, bild(A.k)]; }
-        if (o.tu === 'weg') { A.k.f.fr = A.k.f.fr.filter(q => q !== fb); schreib(A.id, A.k); B.k.f.fr = B.k.f.fr.filter(q => q !== A.k.f.id); schreib(B.id, B.k); return [200, bild(A.k)]; }
+        if (o.tu === 'weg') { A.k.f.fr = A.k.f.fr.filter(q => q !== fb); schreib(A.id, A.k); B.k.f.fr = B.k.f.fr.filter(q => q !== A.k.f.id); schreib(B.id, B.k); sag(A.k.f, B.k.f); return [200, bild(A.k)]; }
         return [400, { fehler: 'Das geht so nicht.' }]; }
       if (!I.fr.includes(f)) return [403, { fehler: 'Das geht nur unter Freunden.' }];
       if (was === 'gruss') { poste(f, { a: 'gruss', n: ganz(o.n, 0, GRUSS - 1), f: I.id, name: profil(w.k.stand).name }); return [200, { ok: 1 }]; }
