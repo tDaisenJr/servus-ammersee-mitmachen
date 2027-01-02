@@ -1,5 +1,13 @@
 # Was ist neu?
 
+## 2. Januar 2027: Mode, Missionen und eine klare Karte
+
+- Fünf Läden „Seesilber" am See: T-Shirts, Kapuzenpullis, Hosen und Sneaker anprobieren, kaufen und tragen. Andere sehen, was du anhast
+- Sechs neue Missionen, allein oder mit Freunden: Wasserwacht, Bojenjagd, Schatz im Schilf, Lichter am Ufer, Wolpertinger fangen, Brezen-Express
+- Neue Karte: Übersicht, Missionen, Freunde, Läden, Häuser und mehr, dazu Starten, Hinfahren oder Hinreisen
+- Mitspieler in der Nähe bewegen sich flüssiger, das Spiel passt sich dem Netz an
+- Nach einem Funkloch geht die Mission mit dem gleichen Stand weiter
+
 ## 1. Januar 2027: Inseln
 
 - Freunde gezielt zum Rennen einladen, mehrere Rennen gleichzeitig. Wer kurz kein Netz hat, bleibt dabei.
